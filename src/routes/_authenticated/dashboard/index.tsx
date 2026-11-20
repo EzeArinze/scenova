@@ -7,7 +7,7 @@ import { MediaGrid } from './-components/home/media-grid'
 import type { MediaItem } from './-components/home/media-grid'
 import { stagger } from '#/utils/dashboard-contants'
 import { HomeEmpty } from './-components/home/home-empty'
-import { userObjectConstructor } from '#/utils/user-object-constructor'
+import { userObjectConstructor } from '#/helpers/user-object-constructor'
 import type {
   ComposerValue,
   PromptComposerHandle,

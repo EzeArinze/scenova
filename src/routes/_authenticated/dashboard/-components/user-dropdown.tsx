@@ -15,7 +15,7 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar'
 import type { User } from '#/hooks/use-auth-session'
-import { userObjectConstructor } from '#/utils/user-object-constructor'
+import { userObjectConstructor } from '#/helpers/user-object-constructor'
 import { signOut } from '#/lib/auth-client'
 import { toast } from '#/components/ui/toast'
 import { UserAvatar } from './user-avatat'

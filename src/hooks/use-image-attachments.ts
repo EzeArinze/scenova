@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { discard } from '#/features/image-s3-actions.ts/remove-file'
-import { measureImage } from '#/utils/measure-image'
+import { measureImage } from '#/helpers/measure-image'
 import { nanoid } from 'nanoid'
 import { uploadFile } from '#/features/image-s3-actions.ts/upload-file'
 import {

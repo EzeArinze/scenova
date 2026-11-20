@@ -1,4 +1,4 @@
-import { useAppMutation } from '#/utils/mutate'
+import { useAppMutation } from '#/helpers/mutate'
 import { createProject } from '../server/projects/create_project'
 import { projectKeys } from '../querries.ts/project-querries'
 import type { UploadedImage } from '#/hooks/use-image-attachments'
