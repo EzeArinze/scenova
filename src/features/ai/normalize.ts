@@ -4,30 +4,10 @@
 
 import { MAX_SCENE_SECONDS, MIN_SCENE_SECONDS } from '#/utils/projects'
 import z from 'zod'
+import { DraftError } from './error'
 
 export const MIN_SCENES = 3
 export const MAX_SCENES_DRAFTED = 5
-
-export type DraftErrorCode =
-  | 'busy' // the provider is rate limiting us
-  | 'error' // provider down or another passing failure
-  | 'bad_output' // the model answered, but not in a usable shape
-  | 'no_photo' // nothing to draft from
-  | 'config' // missing key, wrong model name: retrying cannot help
-
-export class DraftError extends Error {
-  constructor(
-    public code: DraftErrorCode,
-    message: string,
-  ) {
-    super(message)
-    this.name = 'DraftError'
-  }
-  /** False when trying again cannot change the result. */
-  get retryable() {
-    return this.code !== 'no_photo' && this.code !== 'config'
-  }
-}
 
 const rawSchema = z.object({
   usable: z.boolean(),

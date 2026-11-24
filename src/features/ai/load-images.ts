@@ -1,13 +1,12 @@
 import { getPresignedUrl } from '@tigrisdata/storage'
 import db from '#/db'
-import { DraftError } from './normalize'
+import { DraftError } from './error'
 import type { DraftImage } from './prompt'
 import {
   isAllowedImageType,
   MAX_IMAGE_BYTES,
 } from '#/utils/projects/image-rules'
 
-/** The model sees at most this many photos (matches the composer's limit). */
 const MAX_PHOTOS = 4
 
 export async function loadPhotos(projectId: string): Promise<DraftImage[]> {

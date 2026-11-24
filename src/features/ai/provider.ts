@@ -8,7 +8,7 @@ import {
   SYSTEM_INSTRUCTION,
   type DraftInput,
 } from './prompt'
-import { DraftError } from './normalize'
+import { DraftError } from './error'
 
 export type DraftProvider = {
   /** Returns the model's JSON answer, not yet checked. */

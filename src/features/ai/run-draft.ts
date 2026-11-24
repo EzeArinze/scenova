@@ -4,26 +4,15 @@
 import { and, eq, gt, isNull, ne, sql } from 'drizzle-orm'
 import db from '#/db'
 import { project, scene } from '#/db/schema'
-import { DraftError, normalizeDraft } from './normalize'
+import { normalizeDraft } from './normalize'
 import type { DraftImage } from './prompt'
 import type { DraftProvider } from './provider'
+import { DraftError, DraftLimitError } from './error'
 
-/**
- * Drafts one user may start per rolling 24 hours. The free model quota is
- * shared by every user, so this keeps one person from using it all up.
- */
 export const DRAFTS_PER_DAY = 5
-/** Starts (the first one plus retries) allowed for one project. */
 export const MAX_DRAFT_ATTEMPTS = 3
 
 export type FailureReason = 'unusable_photo' | 'busy' | 'error'
-
-export class DraftLimitError extends Error {
-  constructor(message: string) {
-    super(message)
-    this.name = 'DraftLimitError'
-  }
-}
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -132,7 +121,6 @@ export type DraftOutcome = 'saved' | 'skipped' | 'unusable'
 
 export type DraftDeps = {
   provider: DraftProvider
-  /** Reads the project's source photos from storage. */
   loadPhotos: (projectId: string) => Promise<DraftImage[]>
 }
 
