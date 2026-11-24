@@ -7,6 +7,7 @@ import {
   jsonb,
   uuid,
   pgEnum,
+  integer,
 } from 'drizzle-orm/pg-core'
 import { user } from './auth.schema'
 import { scene } from './scene.schema'
@@ -20,13 +21,15 @@ export type ProjectSettings = {
 }
 
 export type ProjectAnalysis = {
-  label?: string // "a vitamin C serum bottle"
+  label?: string
   category?: string
-  confirmed?: boolean // user answered "Is that right?"
+  confirmed?: boolean
   personMentioned?: boolean
-  platform?: string // answer to "where will it run?"
-  tone?: string // answer to "what tone?"
-  questionsDone?: boolean // user finished or skipped the quick questions
+  platform?: string
+  tone?: string
+  questionsDone?: boolean
+  brandName?: string
+  omittedClaims?: string[]
 }
 
 export const mode = pgEnum('mode', project_mode)
@@ -52,6 +55,11 @@ export const project = pgTable(
     presenterId: uuid('presenter_id').references(() => presenter.id, {
       onDelete: 'set null',
     }),
+    failureReason: text('failure_reason', {
+      enum: ['unusable_photo', 'busy', 'error'],
+    }),
+    draftAttempts: integer('draft_attempts').notNull().default(0),
+    lastDraftAt: timestamp('last_draft_at'),
     createdAt: timestamp('created_at').defaultNow().notNull(),
     updatedAt: timestamp('updated_at')
       .defaultNow()

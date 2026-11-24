@@ -22,6 +22,7 @@ export const ProjectStatus = [
   'ready',
   'generating',
   'done',
+  'failed',
 ] as const
 export type ProjectStatusType = (typeof ProjectStatus)[number]
 
