@@ -11,6 +11,7 @@ export const env = createEnv({
     GOOGLE_CLIENT_ID: z.string().min(1),
     GOOGLE_CLIENT_SECRET: z.string().min(1),
     TIGRIS_STORAGE_ENDPOINT: z.string().min(1),
+    GEMINI_API_KEY: z.string().min(1),
     TRIGGER_SECRET_KEY: z.string().min(1),
   },
 

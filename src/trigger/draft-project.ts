@@ -19,7 +19,7 @@ export const draftProject = task({
     try {
       const outcome = await runDraft(payload.projectId, {
         provider: getProvider(),
-        loadPhotos: loadPhotos,
+        loadPhotos,
       })
       logger.info('draft finished', { projectId: payload.projectId, outcome })
       return { outcome }
