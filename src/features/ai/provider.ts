@@ -1,6 +1,3 @@
-// The one place that knows which model drafts the ad. Swap the provider here
-// (or add one) without touching the job or the database code.
-
 import { GoogleGenAI, ThinkingLevel } from '@google/genai'
 import {
   buildUserText,
@@ -8,7 +5,7 @@ import {
   SYSTEM_INSTRUCTION,
   type DraftInput,
 } from './prompt'
-import { DraftError } from './error'
+import { DraftError, toDraftError } from './error'
 
 export type DraftProvider = {
   /** Returns the model's JSON answer, not yet checked. */
@@ -17,22 +14,7 @@ export type DraftProvider = {
 
 // ---------------------------------------------------------------- Gemini
 
-const DEFAULT_MODEL = 'gemini-3.8-flash'
-
-function toDraftError(e: unknown): DraftError {
-  if (e instanceof DraftError) return e
-  const status =
-    typeof e === 'object' && e !== null && 'status' in e
-      ? Number((e as { status: unknown }).status)
-      : NaN
-  const message = e instanceof Error ? e.message : String(e)
-  if (status === 429) return new DraftError('busy', message)
-  // Bad key, no access, unknown model: the same request will keep failing.
-  if (status === 400 || status === 401 || status === 403 || status === 404) {
-    return new DraftError('config', message)
-  }
-  return new DraftError('error', message)
-}
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite'
 
 export function geminiProvider(
   env: Record<string, string | undefined> = process.env,

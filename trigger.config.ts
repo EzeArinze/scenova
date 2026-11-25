@@ -6,11 +6,11 @@ export default defineConfig({
   logLevel: 'log',
   maxDuration: 3600,
   retries: {
-    enabledInDev: false,
+    enabledInDev: true,
     default: {
-      maxAttempts: 3,
-      minTimeoutInMs: 1000,
-      maxTimeoutInMs: 10000,
+      maxAttempts: 4,
+      minTimeoutInMs: 10_000,
+      maxTimeoutInMs: 60_000,
       factor: 2,
       randomize: true,
     },

@@ -8,10 +8,10 @@ export type DraftProjectPayload = { projectId: string }
 
 export const draftProject = task({
   id: 'draft-project',
-  maxDuration: 120,
+  maxDuration: 120, // seconds; a draft is one model call
   retry: {
-    maxAttempts: 3,
-    minTimeoutInMs: 5_000,
+    maxAttempts: 4,
+    minTimeoutInMs: 10_000, // waits 10s, 20s, 40s: long enough for a demand spike
     maxTimeoutInMs: 60_000,
     factor: 2,
   },
