@@ -11,6 +11,7 @@ import { DraftingView } from './drafting-view'
 import { StoryboardView } from './storyboard'
 import { toPresenterView } from '#/helpers/to-project'
 import { toProjectView } from '#/features/server/helpers'
+import { FailedView } from './failed-view'
 
 export default function ProjectView({ project_id }: { project_id: string }) {
   const { data } = useSuspenseQuery(projectQuery(project_id))
@@ -31,6 +32,17 @@ export default function ProjectView({ project_id }: { project_id: string }) {
       }),
     [data, photos],
   )
+
+  // Drafting gave up: say why and offer Try again (only when trying again can help).
+  if (data.project.status === 'failed') {
+    return (
+      <FailedView
+        projectId={project_id}
+        name={data.project.title}
+        reason={data.project.failureReason}
+      />
+    )
+  }
 
   // Generating and done have no screens yet (later steps).
   if (!project) {

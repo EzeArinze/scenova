@@ -9,6 +9,7 @@ import type {
   Scene,
   Tone,
 } from '#/types/project-types'
+import type { ProjectStatusType } from '#/db/utils'
 
 const PLATFORMS: readonly Platform[] = [
   'tiktok',
@@ -25,7 +26,7 @@ export type ProjectRowInput = {
   id: string
   title: string
   mode: ProjectMode
-  status: 'drafting' | 'ready' | 'generating' | 'done'
+  status: ProjectStatusType
   brief: string
   settings: { ratio: Ratio; variations: number }
   analysis: {
