@@ -1,14 +1,8 @@
-import {
-  index,
-  integer,
-  pgTable,
-  text,
-  timestamp,
-  uuid,
-} from 'drizzle-orm/pg-core'
+import { index, integer, pgTable, text, uuid } from 'drizzle-orm/pg-core'
 import { project } from './project.schema'
 import { relations } from 'drizzle-orm'
 import { asset } from './assets.schema'
+import { ts } from '../utils'
 
 export const scene = pgTable(
   'scene',
@@ -24,8 +18,8 @@ export const scene = pgTable(
     stillAssetId: uuid('still_asset_id').references(() => asset.id, {
       onDelete: 'set null',
     }),
-    createdAt: timestamp('created_at').defaultNow().notNull(),
-    updatedAt: timestamp('updated_at')
+    createdAt: ts('created_at').defaultNow().notNull(),
+    updatedAt: ts('updated_at')
       .defaultNow()
       .$onUpdate(() => new Date())
       .notNull(),

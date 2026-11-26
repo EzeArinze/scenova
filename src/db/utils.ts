@@ -1,3 +1,5 @@
+import { timestamp } from 'drizzle-orm/pg-core'
+
 // ASSETS
 export const asset_kind = [
   'source_photo',
@@ -30,3 +32,6 @@ export type ProjectSettings = {
   ratio: '9:16' | '1:1' | '16:9'
   variations: number
 }
+
+export const ts = (name: string) =>
+  timestamp(name, { withTimezone: true, precision: 3 })

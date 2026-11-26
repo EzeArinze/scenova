@@ -5,13 +5,12 @@ import {
   jsonb,
   pgTable,
   text,
-  timestamp,
   uuid,
 } from 'drizzle-orm/pg-core'
 import { user } from './auth.schema'
 import { project } from './project.schema'
 import { relations } from 'drizzle-orm'
-import { asset_status, asset_kind } from '../utils'
+import { asset_status, asset_kind, ts } from '../utils'
 
 export type AssetQualityFlags = {
   blurry?: boolean
@@ -44,8 +43,8 @@ export const asset = pgTable(
     qualityFlags: jsonb('quality_flags').$type<AssetQualityFlags>(),
     meta: jsonb('meta').$type<Record<string, unknown>>(),
     position: integer('position').notNull().default(0),
-    createdAt: timestamp('created_at').defaultNow().notNull(),
-    deletedAt: timestamp('deleted_at'),
+    createdAt: ts('created_at').defaultNow().notNull(),
+    deletedAt: ts('deleted_at'),
   },
   (table) => [
     index('asset_user_kind_idx').on(table.userId, table.kind),

@@ -1,7 +1,8 @@
 import { relations } from 'drizzle-orm'
-import { pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core'
+import { pgTable, text, uuid } from 'drizzle-orm/pg-core'
 import { user } from './auth.schema'
 import { project } from './project.schema'
+import { ts } from '../utils'
 
 export const presenter = pgTable('presenter', {
   id: uuid('id').defaultRandom().primaryKey(),
@@ -9,7 +10,7 @@ export const presenter = pgTable('presenter', {
   name: text('name').notNull(),
   description: text('description'),
   storageKey: text('storage_key').notNull(), // Tigris key of the face image
-  createdAt: timestamp('created_at').defaultNow().notNull(),
+  createdAt: ts('created_at').defaultNow().notNull(),
 })
 
 export const presenterRelations = relations(presenter, ({ one, many }) => ({

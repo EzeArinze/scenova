@@ -1,8 +1,7 @@
-import { relations } from 'drizzle-orm'
+import { relations, sql } from 'drizzle-orm'
 import {
   pgTable,
   text,
-  timestamp,
   index,
   jsonb,
   uuid,
@@ -13,7 +12,7 @@ import { user } from './auth.schema'
 import { scene } from './scene.schema'
 import { presenter } from './presenter.schema'
 import { asset } from './assets.schema'
-import { project_mode, ProjectStatus } from '../utils'
+import { project_mode, ProjectStatus, ts } from '../utils'
 
 export type ProjectSettings = {
   ratio: '9:16' | '1:1' | '16:9'
@@ -59,16 +58,19 @@ export const project = pgTable(
       enum: ['unusable_photo', 'busy', 'error'],
     }),
     draftAttempts: integer('draft_attempts').notNull().default(0),
-    lastDraftAt: timestamp('last_draft_at'),
-    createdAt: timestamp('created_at').defaultNow().notNull(),
-    updatedAt: timestamp('updated_at')
+    lastDraftAt: ts('last_draft_at'),
+    createdAt: ts('created_at').defaultNow().notNull(),
+    updatedAt: ts('updated_at')
       .defaultNow()
-      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .$onUpdate(() => new Date())
       .notNull(),
-    deletedAt: timestamp('deleted_at'),
+    deletedAt: ts('deleted_at'),
   },
   (table) => [
     index('project_user_updated_idx').on(table.userId, table.updatedAt),
+    index('project_user_created_idx')
+      .on(table.userId, table.createdAt.desc(), table.id.desc())
+      .where(sql`${table.deletedAt} is null`),
   ],
 )
 
