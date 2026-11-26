@@ -8,9 +8,9 @@ import {
 const PHOTO_STALE_MS = 45 * 60 * 1000
 
 export const projectKeys = {
-  all: ['projects'] as const,
-  detail: (id: string) => ['projects', 'detail', id] as const,
-  photos: (id: string) => ['projects', 'photos', id] as const,
+  all: ['project'] as const,
+  detail: (id: string) => ['project', 'detail', id] as const,
+  photos: (id: string) => ['project', 'photos', id] as const,
   presenters: ['presenters'] as const,
 }
 

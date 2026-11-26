@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useSuspenseQuery } from '@tanstack/react-query'
+import { useSuspenseQueries } from '@tanstack/react-query'
 import { MotionConfig } from 'motion/react'
 import {
   presentersQuery,
@@ -14,9 +14,14 @@ import { toProjectView } from '#/features/server/helpers'
 import { FailedView } from './failed-view'
 
 export default function ProjectView({ project_id }: { project_id: string }) {
-  const { data } = useSuspenseQuery(projectQuery(project_id))
-  const { data: photos } = useSuspenseQuery(projectPhotosQuery(project_id))
-  const { data: presenterRows } = useSuspenseQuery(presentersQuery())
+  const [{ data }, { data: photos }, { data: presenterRows }] =
+    useSuspenseQueries({
+      queries: [
+        projectQuery(project_id),
+        projectPhotosQuery(project_id),
+        presentersQuery(),
+      ],
+    })
 
   const presenters = useMemo(
     () => presenterRows.map(toPresenterView),

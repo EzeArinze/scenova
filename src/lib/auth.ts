@@ -32,7 +32,7 @@ export const auth = betterAuth({
     before: createAuthMiddleware(async (ctx) => {
       if (ctx.body?.email && ctx.body?.email.endsWith('@example.com')) {
         throw new APIError('BAD_REQUEST', {
-          message: 'Email must not end with @example.com',
+          message: 'Email must be a real one',
         })
       }
     }),
