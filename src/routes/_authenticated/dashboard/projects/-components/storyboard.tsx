@@ -8,6 +8,7 @@ import { rise, stagger } from '#/utils/dashboard-contants'
 import { PresenterPicker } from './presenter-picker'
 import { SceneCard } from './scene-card'
 import { BriefCard, FormatCard, GenerateCard } from './side-panel'
+import { OmittedClaimsNote } from './omitted-claims-note'
 
 /** How many suggested presenters to show before "Browse all" exists. */
 const SUGGESTED_COUNT = 3
@@ -90,6 +91,12 @@ export function StoryboardView({
                   Add scene
                 </button>
               </div>
+
+              <OmittedClaimsNote
+                projectId={project.id}
+                claims={project.analysis?.omittedClaims}
+                className="mb-4"
+              />
 
               <div className="flex flex-col gap-4">
                 <AnimatePresence initial={false}>

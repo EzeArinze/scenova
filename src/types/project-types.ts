@@ -28,6 +28,7 @@ export type ProductAnalysis = {
   productName: string
   category: string
   confirmed: boolean
+  omittedClaims: string[]
 }
 
 export type ProjectBrief = {

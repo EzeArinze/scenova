@@ -37,6 +37,7 @@ export type ProjectRowInput = {
     platform?: string
     tone?: string
     questionsDone?: boolean
+    omittedClaims?: string[]
   }
   presenterId: string | null
 }
@@ -145,6 +146,7 @@ export function toProjectView(input: {
           productName: a.productName ?? '',
           category: a.category ?? '',
           confirmed: a.confirmed === true,
+          omittedClaims: a.omittedClaims ?? [],
         }
       : null,
     scenes: scenes.map((row, i) => toSceneView(row, i, p)),
