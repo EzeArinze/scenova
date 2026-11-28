@@ -12,6 +12,7 @@ import {
   type RewriteInput,
 } from './rewrite-prompt'
 import { DraftError, toDraftError } from './error'
+import { env } from '#/lib/env/server'
 
 export type DraftProvider = {
   draft(input: DraftInput): Promise<unknown>
@@ -19,6 +20,7 @@ export type DraftProvider = {
 }
 
 const DEFAULT_MODEL = 'gemini-3.5-flash-lite'
+const GEMINI_REWRITE_MODEL = 'gemini-3.5-flash-lite'
 
 async function generateJson(request: {
   model: string
@@ -59,19 +61,11 @@ async function generateJson(request: {
   }
 }
 
-export function geminiProvider(
-  env: Record<string, string | undefined> = process.env,
-): DraftProvider {
+export function geminiProvider(): DraftProvider {
   const apiKey = env.GEMINI_API_KEY
   if (!apiKey) throw new DraftError('config', 'GEMINI_API_KEY is not set')
   const model = env.GEMINI_MODEL || DEFAULT_MODEL
-  // GEMINI_BASE_URL exists only so tests can point the client at a local server.
-  const ai = new GoogleGenAI({
-    apiKey,
-    ...(env.GEMINI_BASE_URL
-      ? { httpOptions: { baseUrl: env.GEMINI_BASE_URL } }
-      : {}),
-  })
+  const ai = new GoogleGenAI({ apiKey })
 
   return {
     draft(input) {
@@ -94,18 +88,16 @@ export function geminiProvider(
     rewriteScene(input) {
       return generateJson({
         ai,
-        model: env.GEMINI_REWRITE_MODEL || model,
+        model: GEMINI_REWRITE_MODEL || model,
         parts: [{ text: buildRewriteText(input) }],
         systemInstruction: REWRITE_SYSTEM_INSTRUCTION,
         schema: REWRITE_RESPONSE_JSON_SCHEMA,
-        timeout: 30_000,
+        timeout: 60_000,
       })
     },
   }
 }
 
-export function getProvider(
-  env: Record<string, string | undefined> = process.env,
-): DraftProvider {
-  return geminiProvider(env)
+export function getProvider(): DraftProvider {
+  return geminiProvider()
 }

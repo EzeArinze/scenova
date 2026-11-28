@@ -13,6 +13,7 @@ export const env = createEnv({
     TIGRIS_STORAGE_ENDPOINT: z.string().min(1),
     GEMINI_API_KEY: z.string().min(1),
     TRIGGER_SECRET_KEY: z.string().min(1),
+    GEMINI_MODEL: z.string().min(1),
   },
 
   runtimeEnv: process.env,

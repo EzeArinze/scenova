@@ -12,13 +12,22 @@ export const rewriteSceneSchema = z.object({
 export const rewriteScene = createServerFn({ method: 'POST' })
   .middleware([UnauthorizedMiddleware])
   .validator(rewriteSceneSchema)
-  .handler(({ data, context }) =>
-    runRewrite(
-      { getProvider },
-      {
-        userId: context.user.id,
-        sceneId: data.id,
-        instruction: data.instruction,
-      },
-    ),
-  )
+  .handler(async ({ data, context }) => {
+    try {
+      return await runRewrite(
+        { getProvider },
+        {
+          userId: context.user.id,
+          sceneId: data.id,
+          instruction: data.instruction,
+        },
+      )
+    } catch (e) {
+      const err = e as { cause?: unknown; error?: unknown }
+      const cause = (err.cause ?? err) as { error?: unknown; message?: string }
+      console.error('rewriteScene failed:', e)
+      console.error('cause:', cause.message, cause.error)
+      // A plain error can always be sent to the browser.
+      throw new Error('Rewrite failed')
+    }
+  })
