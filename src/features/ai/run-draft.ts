@@ -175,7 +175,9 @@ export async function runDraft(
       .from(project)
       .where(and(eq(project.id, projectId), isNull(project.deletedAt)))
       .for('update')
+
     if (!locked || locked.status !== 'drafting') return 'skipped'
+
     if ((await tx.$count(scene, eq(scene.projectId, projectId))) > 0) {
       return 'skipped'
     }
@@ -190,7 +192,6 @@ export async function runDraft(
       .set({
         status: 'ready',
         failureReason: null,
-        // Merge, so answers the user gave while waiting (name, platform) stay.
         analysis: sql`${project.analysis} || ${JSON.stringify(patch)}::jsonb`,
         ...(locked.title === 'Untitled ad'
           ? { title: titleFromLabel(draft.label).slice(0, 48) }

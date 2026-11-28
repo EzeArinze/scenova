@@ -9,8 +9,7 @@ import {
 import { ProjectHeader } from './project-header'
 import { DraftingView } from './drafting-view'
 import { StoryboardView } from './storyboard'
-import { toPresenterView } from '#/helpers/to-project'
-import { toProjectView } from '#/features/server/helpers'
+import { toPresenterView, toProjectView } from '#/helpers/to-project'
 import { FailedView } from './failed-view'
 
 export default function ProjectView({ project_id }: { project_id: string }) {

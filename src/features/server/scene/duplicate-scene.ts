@@ -18,6 +18,8 @@ export const duplicateScene = createServerFn({ method: 'POST' })
       // 2. Fresh read of the scene plus the scene count, in one query.
       const [s] = await tx
         .select({
+          title: scene.title,
+          caption: scene.caption,
           projectId: scene.projectId,
           position: scene.position,
           spokenLine: scene.spokenLine,
@@ -50,6 +52,8 @@ export const duplicateScene = createServerFn({ method: 'POST' })
         .insert(scene)
         .values({
           projectId: p.id,
+          title: s.title,
+          caption: s.caption,
           position: s.position + 1,
           spokenLine: s.spokenLine,
           visual: s.visual,

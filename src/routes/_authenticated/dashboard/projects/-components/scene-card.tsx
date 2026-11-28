@@ -11,29 +11,11 @@ import {
   Plus,
   Trash2,
 } from 'lucide-react'
-import type { Scene } from '#/types/project-types'
 import { EASE_OUT } from '#/utils/dashboard-contants'
 import { MAX_SCENE_SECONDS, MIN_SCENE_SECONDS } from '#/utils/projects'
 import { IconButton } from '../../-components/icon-button'
 import { SceneStill } from './scene-still'
-
-type SceneCardProps = {
-  scene: Scene
-  index: number
-  rangeLabel: string
-  /** "Amara says" or "Voice-over". */
-  speakerLabel: string
-  canMoveUp: boolean
-  canMoveDown: boolean
-  canDelete: boolean
-  onSeconds: (seconds: number) => void
-  onMove: (direction: -1 | 1) => void
-  onDuplicate: () => void
-  onDelete: () => void
-  onLine: (line: string) => void
-  /** Missing until AI rewriting exists: the box is then shown disabled. */
-  onChangeRequest?: (instruction: string) => void
-}
+import type { SceneCardProps } from '#/types/scene'
 
 export function SceneCard({
   scene,
@@ -43,12 +25,7 @@ export function SceneCard({
   canMoveUp,
   canMoveDown,
   canDelete,
-  onSeconds,
-  onMove,
-  onDuplicate,
-  onDelete,
-  onLine,
-  onChangeRequest,
+  actions,
 }: SceneCardProps) {
   const n = index + 1
   const [instruction, setInstruction] = useState('')
@@ -58,14 +35,14 @@ export function SceneCard({
   function submitChange(e: FormEvent) {
     e.preventDefault()
     const text = instruction.trim()
-    if (!text || scene.updating || !onChangeRequest) return
-    onChangeRequest(text)
+    if (!text || scene.updating || !actions.onChangeRequest) return
+    actions.onChangeRequest(text)
     setInstruction('')
   }
 
   function saveLine() {
     setEditingLine(false)
-    if (lineDraft.trim() !== scene.line) onLine(lineDraft.trim())
+    if (lineDraft.trim() !== scene.line) actions.onLine(lineDraft.trim())
   }
 
   function onLineKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
@@ -114,7 +91,7 @@ export function SceneCard({
           >
             <button
               type="button"
-              onClick={() => onSeconds(scene.seconds - 1)}
+              onClick={() => actions.onSeconds(scene.seconds - 1)}
               disabled={scene.seconds <= MIN_SCENE_SECONDS}
               aria-label={`Make scene ${n} shorter`}
               className="grid size-9 place-items-center rounded-full text-muted-foreground transition-[scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] disabled:opacity-35"
@@ -126,7 +103,7 @@ export function SceneCard({
             </span>
             <button
               type="button"
-              onClick={() => onSeconds(scene.seconds + 1)}
+              onClick={() => actions.onSeconds(scene.seconds + 1)}
               disabled={scene.seconds >= MAX_SCENE_SECONDS}
               aria-label={`Make scene ${n} longer`}
               className="grid size-9 place-items-center rounded-full text-muted-foreground transition-[scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] disabled:opacity-35"
@@ -198,9 +175,9 @@ export function SceneCard({
               type="text"
               value={instruction}
               onChange={(e) => setInstruction(e.target.value)}
-              disabled={scene.updating || !onChangeRequest}
+              disabled={scene.updating || !actions.onChangeRequest}
               placeholder={
-                onChangeRequest
+                actions.onChangeRequest
                   ? 'Change this scene… e.g. make it funnier'
                   : 'Rewriting with AI is coming soon'
               }
@@ -210,7 +187,9 @@ export function SceneCard({
           <IconButton
             type="submit"
             aria-label={`Apply change to scene ${n}`}
-            disabled={!instruction.trim() || scene.updating || !onChangeRequest}
+            disabled={
+              !instruction.trim() || scene.updating || !actions.onChangeRequest
+            }
             className="bg-primary/20 text-primary"
           >
             <ArrowRight aria-hidden className="size-4" />
@@ -218,24 +197,27 @@ export function SceneCard({
           <IconButton
             aria-label={`Move scene ${n} up`}
             disabled={!canMoveUp}
-            onClick={() => onMove(-1)}
+            onClick={() => actions.onMove(-1)}
           >
             <ChevronUp aria-hidden className="size-4" />
           </IconButton>
           <IconButton
             aria-label={`Move scene ${n} down`}
             disabled={!canMoveDown}
-            onClick={() => onMove(1)}
+            onClick={() => actions.onMove(1)}
           >
             <ChevronDown aria-hidden className="size-4" />
           </IconButton>
-          <IconButton aria-label={`Duplicate scene ${n}`} onClick={onDuplicate}>
+          <IconButton
+            aria-label={`Duplicate scene ${n}`}
+            onClick={actions.onDuplicate}
+          >
             <Copy aria-hidden className="size-4" />
           </IconButton>
           <IconButton
             aria-label={`Delete scene ${n}`}
             disabled={!canDelete}
-            onClick={onDelete}
+            onClick={actions.onDelete}
           >
             <Trash2 aria-hidden className="size-4" />
           </IconButton>

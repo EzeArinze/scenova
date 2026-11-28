@@ -28,10 +28,12 @@ export function StoryboardView({
   const presenter = presenters.find((p) => p.id === project.presenterId) ?? null
   // A few suggestions, plus the chosen one if it is further down the list.
   const suggested = presenters.slice(0, SUGGESTED_COUNT)
+
   const presenterOptions =
     presenter && !suggested.includes(presenter)
       ? [...suggested, presenter]
       : suggested
+
   const totalSeconds = scenes.reduce((sum, s) => sum + s.seconds, 0)
   const credits = creditsFor(totalSeconds, project.versions)
   const showPresenterPicker = project.mode === 'ugc'
@@ -112,13 +114,13 @@ export function StoryboardView({
                       canMoveUp={i > 0}
                       canMoveDown={i < scenes.length - 1}
                       canDelete={scenes.length > 1}
-                      onSeconds={(s) => api.setSceneSeconds(scene.id, s)}
-                      onMove={(d) => api.moveScene(scene.id, d)}
-                      onDuplicate={() => api.duplicateScene(scene.id)}
-                      onDelete={() => api.deleteScene(scene.id)}
-                      onLine={(line) => api.setSceneLine(scene.id, line)}
-                      // onChangeRequest comes with the AI step; until then the
-                      // "Change this scene" box is shown disabled.
+                      actions={{
+                        onSeconds: (s) => api.setSceneSeconds(scene.id, s),
+                        onMove: (d) => api.moveScene(scene.id, d),
+                        onDuplicate: () => api.duplicateScene(scene.id),
+                        onDelete: () => api.deleteScene(scene.id),
+                        onLine: (line) => api.setSceneLine(scene.id, line),
+                      }}
                     />
                   ))}
                 </AnimatePresence>

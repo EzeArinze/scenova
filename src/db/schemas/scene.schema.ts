@@ -11,6 +11,8 @@ export const scene = pgTable(
     projectId: uuid('project_id')
       .notNull()
       .references(() => project.id, { onDelete: 'cascade' }),
+    title: text('title').notNull().default(''),
+    caption: text('caption').notNull().default(''),
     position: integer('position').notNull(),
     spokenLine: text('spoken_line').notNull().default(''),
     visual: text('visual').notNull().default(''),

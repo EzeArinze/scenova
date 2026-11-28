@@ -1,3 +1,4 @@
+import type { ProjectStatusType } from '#/db/utils'
 import type {
   Platform,
   Presenter,
@@ -7,16 +8,14 @@ import type {
   Scene,
   Tone,
 } from '#/types/project-types'
-import { PLATFORM_VALUES, TONE_VALUES } from '#/utils/projects/constants'
 
-/** How many scene skeletons to show while the draft is still arriving. */
 const PLANNED_SCENES = 4
 
 export type ProjectRowInput = {
   id: string
   title: string
   mode: ProjectMode
-  status: 'drafting' | 'ready' | 'generating' | 'done'
+  status: ProjectStatusType
   brief: string
   settings: { ratio: Ratio; variations: number }
   analysis: {
@@ -27,6 +26,7 @@ export type ProjectRowInput = {
     platform?: string
     tone?: string
     questionsDone?: boolean
+    omittedClaims?: string[]
   }
   presenterId: string | null
 }
@@ -47,6 +47,14 @@ export type PresenterRowInput = {
   imageUrl: string | null
 }
 
+const PLATFORMS: readonly Platform[] = [
+  'tiktok',
+  'reels',
+  'shorts',
+  'instagram',
+]
+const TONES: readonly Tone[] = ['casual', 'energetic', 'premium', 'funny']
+
 // The database stores these answers as free strings; the screens only know
 // the listed values. Anything else is treated as "not answered".
 function oneOf<T extends string>(
@@ -54,12 +62,6 @@ function oneOf<T extends string>(
   allowed: readonly T[],
 ): T | null {
   return allowed.find((a) => a === value) ?? null
-}
-
-/** "a vitamin C serum bottle" -> "Vitamin C serum bottle". */
-function nameFromLabel(label: string) {
-  const bare = label.replace(/^(a|an|the)\s+/i, '').trim()
-  return bare ? bare.charAt(0).toUpperCase() + bare.slice(1) : label
 }
 
 function toSceneView(row: SceneRowInput, index: number, p: ProjectRowInput) {
@@ -70,7 +72,6 @@ function toSceneView(row: SceneRowInput, index: number, p: ProjectRowInput) {
     line: row.spokenLine,
     caption: row.caption,
     seconds: row.seconds,
-    // Placeholder art until real generated stills exist.
     still: p.mode === 'ugc' && p.presenterId ? 'presenter' : 'product',
     updating: false,
   }
@@ -95,11 +96,6 @@ export function toPresenterView(row: PresenterRowInput): Presenter {
   }
 }
 
-/**
- * Returns null for projects past the storyboard (generating, done): those
- * screens do not exist yet, and the caller decides what to show instead.
- * Scenes are used in the order given; the server already sorts them.
- */
 export function toProjectView(input: {
   project: ProjectRowInput
   scenes: SceneRowInput[]
@@ -118,18 +114,18 @@ export function toProjectView(input: {
     brief: {
       idea: p.brief,
       photoUrls,
-      platform: oneOf<Platform>(a.platform, PLATFORM_VALUES),
-      tone: oneOf<Tone>(a.tone, TONE_VALUES),
+      platform: oneOf(a.platform, PLATFORMS),
+      tone: oneOf(a.tone, TONES),
       questionsDone: a.questionsDone === true,
     },
     // Null until the photo has been read.
     analysis: a.label
       ? {
           label: a.label,
-          // Until the user names it, use the photo label instead of a blank.
-          productName: a.productName?.trim() || nameFromLabel(a.label),
+          productName: a.productName ?? '',
           category: a.category ?? '',
           confirmed: a.confirmed === true,
+          omittedClaims: a.omittedClaims ?? [],
         }
       : null,
     scenes: scenes.map((row, i) => toSceneView(row, i, p)),
