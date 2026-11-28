@@ -36,3 +36,22 @@ export function useTrashProject() {
       queryClient.invalidateQueries({ queryKey: projectsListKey }),
   })
 }
+
+// export function useTrashProject() {
+//   const queryClient = useQueryClient()
+
+//   return useMutation({
+//     mutationFn: (projectId: string) => deleteProject({ data: { projectId } }),
+//     // Stop an older fetch from putting the card back.
+//     onSuccess: () => queryClient.cancelQueries({ queryKey: projectsListKey }),
+//     onError: () => {
+//       toast.add({
+//         type: 'error',
+//         description: "Couldn't move this project to Trash. Try again.",
+//       })
+//     },
+//     // Refetches every cached page, since removing one shifts the others.
+//     onSettled: () =>
+//       queryClient.invalidateQueries({ queryKey: projectsListKey }),
+//   })
+// }
