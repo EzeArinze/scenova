@@ -1,4 +1,4 @@
-import { and, asc, count, eq, gt, isNull, sql } from 'drizzle-orm'
+import { and, count, eq, gt, sql } from 'drizzle-orm'
 import db from '#/db'
 import { project, scene, sceneRewrite } from '#/db/schema'
 import { DraftError } from './error'
@@ -6,6 +6,7 @@ import { normalizeRewrite } from './rewrite-normalize'
 import type { Rewrite } from './rewrite-normalize'
 import type { RewriteScene } from './rewrite-prompt'
 import type { DraftProvider } from './provider'
+import { lockScene } from '../server/helpers'
 
 export const REWRITES_PER_DAY = 10
 
@@ -16,7 +17,6 @@ export type RewriteResult =
 
 type Deps = { getProvider: () => DraftProvider }
 type Args = { userId: string; sceneId: string; instruction: string }
-type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0]
 
 const fields = (s: RewriteScene): RewriteScene => ({
   title: s.title,
@@ -25,44 +25,6 @@ const fields = (s: RewriteScene): RewriteScene => ({
   caption: s.caption,
   seconds: s.seconds,
 })
-
-/** Locks the scene's project and checks that this user may still edit it. */
-async function lockScene(tx: Tx, sceneId: string, userId: string) {
-  const [found] = await tx
-    .select({ projectId: scene.projectId })
-    .from(scene)
-    .where(eq(scene.id, sceneId))
-  if (!found) throw new Error('Scene not found')
-
-  const [owner] = await tx
-    .select()
-    .from(project)
-    .where(
-      and(
-        eq(project.id, found.projectId),
-        eq(project.userId, userId),
-        isNull(project.deletedAt),
-      ),
-    )
-    .for('update')
-
-  if (!owner) throw new Error('Scene not found')
-  if (owner.status !== 'drafting' && owner.status !== 'ready') {
-    throw new Error('This ad can no longer be edited')
-  }
-
-  // Read after the lock, so the order and text are current.
-  const scenes = await tx
-    .select()
-    .from(scene)
-    .where(eq(scene.projectId, owner.id))
-    .orderBy(asc(scene.position))
-
-  const index = scenes.findIndex((s) => s.id === sceneId)
-  if (index < 0) throw new Error('Scene not found')
-
-  return { owner, scenes, index }
-}
 
 export async function runRewrite(
   { getProvider }: Deps,
@@ -91,6 +53,7 @@ export async function runRewrite(
       .returning({ id: sceneRewrite.id })
     return { ...context, useId: use.id }
   })
+
   if (!claimed) return { status: 'limit' }
 
   const { owner, scenes, index, useId } = claimed

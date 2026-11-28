@@ -1,21 +1,11 @@
-import { useState } from 'react'
-import type { FormEvent, KeyboardEvent } from 'react'
 import { motion } from 'motion/react'
-import {
-  ArrowRight,
-  ChevronDown,
-  ChevronUp,
-  Copy,
-  Minus,
-  Pencil,
-  Plus,
-  Trash2,
-} from 'lucide-react'
 import { EASE_OUT } from '#/utils/dashboard-contants'
-import { MAX_SCENE_SECONDS, MIN_SCENE_SECONDS } from '#/utils/projects'
-import { IconButton } from '../../-components/icon-button'
-import { SceneStill } from './scene-still'
 import type { SceneCardProps } from '#/types/scene'
+import { ChangeSceneForm } from '../$project_id/-components/scene-card-form'
+import { SceneLengthControl } from '../$project_id/-components/scene-length-control'
+import { SceneLine } from '../$project_id/-components/scene-line'
+import { SceneStill } from './scene-still'
+import { SceneToolbar } from '../$project_id/-components/scene-toolbar'
 
 export function SceneCard({
   scene,
@@ -28,33 +18,6 @@ export function SceneCard({
   actions,
 }: SceneCardProps) {
   const n = index + 1
-  const [instruction, setInstruction] = useState('')
-  const [editingLine, setEditingLine] = useState(false)
-  const [lineDraft, setLineDraft] = useState(scene.line)
-
-  function submitChange(e: FormEvent) {
-    e.preventDefault()
-    const text = instruction.trim()
-    if (!text || scene.updating || !actions.onChangeRequest) return
-    actions.onChangeRequest(text)
-    setInstruction('')
-  }
-
-  function saveLine() {
-    setEditingLine(false)
-    if (lineDraft.trim() !== scene.line) actions.onLine(lineDraft.trim())
-  }
-
-  function onLineKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
-    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-      e.preventDefault()
-      saveLine()
-    }
-    if (e.key === 'Escape') {
-      setLineDraft(scene.line)
-      setEditingLine(false)
-    }
-  }
 
   return (
     <motion.article
@@ -84,77 +47,23 @@ export function SceneCard({
             {rangeLabel}
           </span>
           <div className="flex-1" />
-          <div
-            role="group"
-            aria-label={`Length of scene ${n}`}
-            className="flex h-11 items-center gap-0.5 rounded-full border border-border bg-background px-1"
-          >
-            <button
-              type="button"
-              onClick={() => actions.onSeconds(scene.seconds - 1)}
-              disabled={scene.seconds <= MIN_SCENE_SECONDS}
-              aria-label={`Make scene ${n} shorter`}
-              className="grid size-9 place-items-center rounded-full text-muted-foreground transition-[scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] disabled:opacity-35"
-            >
-              <Minus aria-hidden className="size-4" />
-            </button>
-            <span className="min-w-8.5 text-center text-[13px] font-bold tabular-nums">
-              {scene.seconds}s
-            </span>
-            <button
-              type="button"
-              onClick={() => actions.onSeconds(scene.seconds + 1)}
-              disabled={scene.seconds >= MAX_SCENE_SECONDS}
-              aria-label={`Make scene ${n} longer`}
-              className="grid size-9 place-items-center rounded-full text-muted-foreground transition-[scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] disabled:opacity-35"
-            >
-              <Plus aria-hidden className="size-4" />
-            </button>
-          </div>
+          <SceneLengthControl
+            n={n}
+            seconds={scene.seconds}
+            onSeconds={actions.onSeconds}
+          />
         </div>
 
         <p className="text-sm leading-relaxed text-foreground/90">
           {scene.action}
         </p>
 
-        <div className="flex items-start gap-2.5 rounded-xl bg-muted/60 py-2.5 pr-2 pl-3.5">
-          <div className="min-w-0 flex-1">
-            <div className="mb-0.5 text-xs text-muted-foreground">
-              {speakerLabel}
-            </div>
-            {editingLine ? (
-              <textarea
-                autoFocus
-                rows={2}
-                value={lineDraft}
-                onChange={(e) => setLineDraft(e.target.value)}
-                onBlur={saveLine}
-                onKeyDown={onLineKeyDown}
-                aria-label={`${speakerLabel}, scene ${n}`}
-                className="block w-full resize-none bg-transparent text-sm outline-none"
-              />
-            ) : (
-              <div className="text-sm">
-                {scene.line ? (
-                  `“${scene.line}”`
-                ) : (
-                  <span className="text-muted-foreground">
-                    Nothing said yet
-                  </span>
-                )}
-              </div>
-            )}
-          </div>
-          <IconButton
-            aria-label={`Edit what is said in scene ${n}`}
-            onClick={() => {
-              setLineDraft(scene.line)
-              setEditingLine(true)
-            }}
-          >
-            <Pencil aria-hidden className="size-4" />
-          </IconButton>
-        </div>
+        <SceneLine
+          n={n}
+          speakerLabel={speakerLabel}
+          line={scene.line}
+          onLine={actions.onLine}
+        />
 
         {scene.caption && (
           <div className="flex items-center gap-2.5 text-[13px]">
@@ -165,63 +74,22 @@ export function SceneCard({
           </div>
         )}
 
-        <form
-          onSubmit={submitChange}
-          className="flex flex-wrap items-center gap-1.5"
-        >
-          <label className="block min-w-0 flex-[1_1_12rem]">
-            <span className="sr-only">Change scene {n}</span>
-            <input
-              type="text"
-              value={instruction}
-              onChange={(e) => setInstruction(e.target.value)}
-              disabled={scene.updating || !actions.onChangeRequest}
-              placeholder={
-                actions.onChangeRequest
-                  ? 'Change this scene… e.g. make it funnier'
-                  : 'Rewriting with AI is coming soon'
-              }
-              className="h-11 w-full rounded-xl border border-border bg-background px-3.5 text-base outline-none placeholder:text-muted-foreground focus-visible:border-foreground/25 md:text-sm"
-            />
-          </label>
-          <IconButton
-            type="submit"
-            aria-label={`Apply change to scene ${n}`}
-            disabled={
-              !instruction.trim() || scene.updating || !actions.onChangeRequest
-            }
-            className="bg-primary/20 text-primary"
-          >
-            <ArrowRight aria-hidden className="size-4" />
-          </IconButton>
-          <IconButton
-            aria-label={`Move scene ${n} up`}
-            disabled={!canMoveUp}
-            onClick={() => actions.onMove(-1)}
-          >
-            <ChevronUp aria-hidden className="size-4" />
-          </IconButton>
-          <IconButton
-            aria-label={`Move scene ${n} down`}
-            disabled={!canMoveDown}
-            onClick={() => actions.onMove(1)}
-          >
-            <ChevronDown aria-hidden className="size-4" />
-          </IconButton>
-          <IconButton
-            aria-label={`Duplicate scene ${n}`}
-            onClick={actions.onDuplicate}
-          >
-            <Copy aria-hidden className="size-4" />
-          </IconButton>
-          <IconButton
-            aria-label={`Delete scene ${n}`}
-            disabled={!canDelete}
-            onClick={actions.onDelete}
-          >
-            <Trash2 aria-hidden className="size-4" />
-          </IconButton>
-        </form>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <ChangeSceneForm
+            n={n}
+            updating={scene.updating}
+            onChangeRequest={actions.onChangeRequest}
+          />
+          <SceneToolbar
+            n={n}
+            canMoveUp={canMoveUp}
+            canMoveDown={canMoveDown}
+            canDelete={canDelete}
+            onMove={actions.onMove}
+            onDuplicate={actions.onDuplicate}
+            onDelete={actions.onDelete}
+          />
+        </div>
       </div>
 
       {scene.updating && (

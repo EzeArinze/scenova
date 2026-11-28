@@ -105,7 +105,10 @@ export function StoryboardView({
                   {scenes.map((scene, i) => (
                     <SceneCard
                       key={scene.id}
-                      scene={scene}
+                      scene={{
+                        ...scene,
+                        updating: api.rewritingIds.includes(scene.id),
+                      }}
                       index={i}
                       rangeLabel={ranges[i]}
                       speakerLabel={
@@ -120,6 +123,8 @@ export function StoryboardView({
                         onDuplicate: () => api.duplicateScene(scene.id),
                         onDelete: () => api.deleteScene(scene.id),
                         onLine: (line) => api.setSceneLine(scene.id, line),
+                        onChangeRequest: (instruction) =>
+                          api.rewriteScene(scene.id, instruction),
                       }}
                     />
                   ))}
