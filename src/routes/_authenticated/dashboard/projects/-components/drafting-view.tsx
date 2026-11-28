@@ -5,10 +5,10 @@ import type { Project } from '#/types/project-types'
 import { PageHeading, ProjectGrid } from './project-grid'
 import { useProjectActions } from '#/features/mutations/use-project-actions'
 import { EASE_OUT, rise, stagger } from '#/utils/dashboard-contants'
-import { SceneStill } from './scene-still'
 import { ChipGroup } from './chip-group'
 import { BriefCard, GenerateCard } from './side-panel'
 import { PLATFORMS, TONES } from '#/utils/projects/constants'
+import { SceneStill } from '../$project_id/-components/scene-still'
 
 /** Shown right after Send, while the storyboard is being written. */
 export function DraftingView({ project }: { project: Project }) {

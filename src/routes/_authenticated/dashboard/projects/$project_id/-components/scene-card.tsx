@@ -1,11 +1,11 @@
 import { motion } from 'motion/react'
 import { EASE_OUT } from '#/utils/dashboard-contants'
 import type { SceneCardProps } from '#/types/scene'
-import { ChangeSceneForm } from '../$project_id/-components/scene-card-form'
-import { SceneLengthControl } from '../$project_id/-components/scene-length-control'
-import { SceneLine } from '../$project_id/-components/scene-line'
 import { SceneStill } from './scene-still'
-import { SceneToolbar } from '../$project_id/-components/scene-toolbar'
+import { SceneLengthControl } from './scene-length-control'
+import { SceneLine } from './scene-line'
+import { ChangeSceneForm } from './scene-card-form'
+import { SceneToolbar } from './scene-toolbar'
 
 export function SceneCard({
   scene,

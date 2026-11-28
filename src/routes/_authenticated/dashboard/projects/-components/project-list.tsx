@@ -5,7 +5,7 @@ import { ProjectCard } from './project-card'
 import { projectsListQuery } from '#/features/querries.ts/get-projects-query'
 import { ArrowDown, Loader2Icon } from 'lucide-react'
 
-const grid = 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3'
+export const liststyle = 'divide-y divide-border border-y border-border'
 const pill =
   'self-center rounded-full bg-muted px-5 py-2 text-sm font-medium transition-[scale] duration-150 active:scale-[0.97] disabled:opacity-50'
 
@@ -49,7 +49,7 @@ export function ProjectList() {
   return (
     <div className="flex flex-col gap-6 py-6">
       <h1 className="font-display text-2xl">Projects</h1>
-      <ul className={grid}>
+      <ul className={liststyle}>
         {projects.map((project, index) => (
           <motion.li
             key={project.id}
