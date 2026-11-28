@@ -1,6 +1,5 @@
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
-import db from '#/db'
 import { UnauthorizedMiddleware } from '#/middleware/middleware'
 import { runRewrite } from '#/features/ai/run-rewrite'
 import { getProvider } from '#/features/ai/provider'
@@ -15,7 +14,7 @@ export const rewriteScene = createServerFn({ method: 'POST' })
   .validator(rewriteSceneSchema)
   .handler(({ data, context }) =>
     runRewrite(
-      { db, getProvider },
+      { getProvider },
       {
         userId: context.user.id,
         sceneId: data.id,

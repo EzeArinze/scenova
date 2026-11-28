@@ -7,12 +7,13 @@ import {
   uuid,
   pgEnum,
   integer,
+  timestamp,
 } from 'drizzle-orm/pg-core'
 import { user } from './auth.schema'
 import { scene } from './scene.schema'
 import { presenter } from './presenter.schema'
 import { asset } from './assets.schema'
-import { project_mode, ProjectStatus, ts } from '../utils'
+import { project_mode, ProjectStatus } from '../utils'
 
 export type ProjectSettings = {
   ratio: '9:16' | '1:1' | '16:9'
@@ -58,13 +59,18 @@ export const project = pgTable(
       enum: ['unusable_photo', 'busy', 'error'],
     }),
     draftAttempts: integer('draft_attempts').notNull().default(0),
-    lastDraftAt: ts('last_draft_at'),
-    createdAt: ts('created_at').defaultNow().notNull(),
-    updatedAt: ts('updated_at')
+    lastDraftAt: timestamp('last_draft_at', {
+      withTimezone: true,
+      precision: 3,
+    }),
+    createdAt: timestamp('created_at', { withTimezone: true, precision: 3 })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true, precision: 3 })
       .defaultNow()
       .$onUpdate(() => new Date())
       .notNull(),
-    deletedAt: ts('deleted_at'),
+    deletedAt: timestamp('deleted_at', { withTimezone: true, precision: 3 }),
   },
   (table) => [
     index('project_user_updated_idx').on(table.userId, table.updatedAt),

@@ -1,5 +1,5 @@
 import { and, asc, count, eq, gt, isNull, sql } from 'drizzle-orm'
-import type db from '#/db'
+import db from '#/db'
 import { project, scene, sceneRewrite } from '#/db/schema'
 import { DraftError } from './error'
 import { normalizeRewrite } from './rewrite-normalize'
@@ -14,7 +14,7 @@ export type RewriteResult =
   | { status: 'declined'; problem: string; omittedClaims: string[] }
   | { status: 'limit' | 'busy' | 'failed' | 'changed' }
 
-type Deps = { db: typeof db; getProvider: () => DraftProvider }
+type Deps = { getProvider: () => DraftProvider }
 type Args = { userId: string; sceneId: string; instruction: string }
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0]
 
@@ -65,7 +65,7 @@ async function lockScene(tx: Tx, sceneId: string, userId: string) {
 }
 
 export async function runRewrite(
-  { db, getProvider }: Deps,
+  { getProvider }: Deps,
   { userId, sceneId, instruction }: Args,
 ): Promise<RewriteResult> {
   // 1. Check access and take one of today's rewrites.
