@@ -1,63 +1,66 @@
 // db/project-trash.ts
 import db from '#/db'
 import { project } from '#/db/schemas/project.schema'
-import { and, desc, eq, lt } from 'drizzle-orm'
-import { liveProjects, trashedProjects } from '../helpers'
+import { and, desc, eq, isNotNull } from 'drizzle-orm'
+import { createServerFn } from '@tanstack/react-start'
+import { tasks } from '@trigger.dev/sdk'
+import { z } from 'zod'
+import { UnauthorizedMiddleware } from '#/middleware/middleware'
+import type { deleteFilesTask } from '../../../trigger/trash'
+import { purgeOwnProject } from './purge-projects'
 
-/** Move to trash (soft delete). */
-export async function trashProject(projectId: string, userId: string) {
-  const [row] = await db
-    .update(project)
-    .set({ deletedAt: new Date() })
-    .where(
-      and(eq(project.id, projectId), eq(project.userId, userId), liveProjects),
-    )
-    .returning({ id: project.id })
-  return row
-}
+const params = z.object({ projectId: z.uuid() })
 
-/** Restore from trash. */
-export async function restoreProject(projectId: string, userId: string) {
-  const [row] = await db
-    .update(project)
-    .set({ deletedAt: null })
-    .where(
-      and(
-        eq(project.id, projectId),
-        eq(project.userId, userId),
-        trashedProjects,
-      ),
-    )
-    .returning({ id: project.id })
-  return row
-}
+export const getTrash = createServerFn({ method: 'GET' })
+  .middleware([UnauthorizedMiddleware])
+  .handler(async ({ context }) => {
+    return db
+      .select({
+        id: project.id,
+        title: project.title,
+        mode: project.mode,
+        deletedAt: project.deletedAt,
+      })
+      .from(project)
+      .where(
+        and(eq(project.userId, context.user.id), isNotNull(project.deletedAt)),
+      )
+      .orderBy(desc(project.deletedAt))
+      .limit(100)
+  })
 
-/** List the user's trash, newest first. */
-export async function listTrash(userId: string) {
-  return db
-    .select()
-    .from(project)
-    .where(and(eq(project.userId, userId), trashedProjects))
-    .orderBy(desc(project.deletedAt))
-}
+export const restoreProject = createServerFn({ method: 'POST' })
+  .validator(params)
+  .middleware([UnauthorizedMiddleware])
+  .handler(async ({ context, data }) => {
+    const [row] = await db
+      .update(project)
+      .set({ deletedAt: null })
+      .where(
+        and(
+          eq(project.id, data.projectId),
+          eq(project.userId, context.user.id),
+          isNotNull(project.deletedAt),
+        ),
+      )
+      .returning({ id: project.id })
 
-/** "Delete forever" from the trash UI. Only works on trashed projects. */
-export async function purgeProject(projectId: string, userId: string) {
-  const [row] = await db
-    .delete(project)
-    .where(
-      and(
-        eq(project.id, projectId),
-        eq(project.userId, userId),
-        trashedProjects,
-      ),
-    )
-    .returning({ id: project.id })
-  return row
-}
+    if (!row) throw new Error('This project is no longer in Trash.')
+    return row
+  })
 
-/** Cron job: permanently delete anything trashed more than 30 days ago. */
-export async function purgeExpiredTrash(days = 30) {
-  const cutoff = new Date(Date.now() - days * 24 * 60 * 60 * 1000)
-  await db.delete(project).where(lt(project.deletedAt, cutoff))
-}
+export const purgeProject = createServerFn({ method: 'POST' })
+  .validator(params)
+  .middleware([UnauthorizedMiddleware])
+  .handler(async ({ context, data }) => {
+    const purged = await purgeOwnProject(data.projectId, context.user.id)
+    if (!purged) throw new Error('This project is no longer in Trash.')
+
+    // The project is already gone. If this fails, the daily task removes the files.
+    try {
+      await tasks.trigger<typeof deleteFilesTask>('delete-files', undefined)
+    } catch (error) {
+      console.error('Could not start delete-files', error)
+    }
+    return { id: data.projectId }
+  })
