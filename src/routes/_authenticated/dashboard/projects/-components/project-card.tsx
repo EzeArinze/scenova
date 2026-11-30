@@ -53,7 +53,7 @@ export function ProjectCard({ project }: { project: ProjectListItem }) {
   const busy = trash.isPending || trash.isSuccess
 
   return (
-    <article className="group relative flex min-h-20 items-center gap-4 rounded-2xl px-3 py-3 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-muted/50">
+    <article className="group relative flex min-h-10 items-center gap-4 rounded-2xl px-3 py-3 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-muted/50">
       <span className="grid size-11 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-primary">
         <ModeIcon className="size-5" aria-hidden />
       </span>

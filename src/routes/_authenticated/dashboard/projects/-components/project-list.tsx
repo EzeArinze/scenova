@@ -5,7 +5,7 @@ import { ProjectCard } from './project-card'
 import { projectsListQuery } from '#/features/querries.ts/get-projects-query'
 import { ArrowDown, Loader2Icon } from 'lucide-react'
 
-export const liststyle = 'divide-y divide-border border-y border-border'
+export const liststyle = 'divide-y divide-border  border-border rounded-2xl'
 const pill =
   'self-center rounded-full bg-muted px-5 py-2 text-sm font-medium transition-[scale] duration-150 active:scale-[0.97] disabled:opacity-50'
 
@@ -13,7 +13,6 @@ export function ProjectList() {
   const {
     data,
     isFetching,
-    refetch,
     hasNextPage,
     fetchNextPage,
     isFetchingNextPage,
@@ -21,26 +20,6 @@ export function ProjectList() {
   } = useSuspenseInfiniteQuery(projectsListQuery)
 
   const reduceMotion = useReducedMotion()
-
-  // Only when nothing has loaded. A failed refresh keeps the cards on screen.
-  if (!data) {
-    return (
-      <div
-        role="alert"
-        className="flex flex-1 flex-col items-center justify-center gap-4 py-16 text-center"
-      >
-        <p className="text-muted-foreground">Your projects didn't load.</p>
-        <button
-          type="button"
-          className={pill}
-          disabled={isFetching}
-          onClick={() => refetch()}
-        >
-          Try again
-        </button>
-      </div>
-    )
-  }
 
   const projects = data.pages.flatMap((page) => page.items)
 
@@ -74,11 +53,18 @@ export function ProjectList() {
       {hasNextPage && (
         <button
           type="button"
+          aria-label={
+            isFetchingNextPage ? 'Loading more projects' : 'Load more projects'
+          }
           className={pill}
           disabled={isFetching}
           onClick={() => fetchNextPage()}
         >
-          {isFetchingNextPage ? <Loader2Icon /> : <ArrowDown />}
+          {isFetchingNextPage ? (
+            <Loader2Icon className="size-4 animate-spin" aria-hidden />
+          ) : (
+            <ArrowDown className="size-4" aria-hidden />
+          )}
         </button>
       )}
     </div>

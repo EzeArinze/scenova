@@ -29,7 +29,7 @@ export function TrashRow({ project }: { project: TrashItem }) {
   const busy = restore.isPending || purge.isPending
 
   return (
-    <article className="flex min-h-20 flex-wrap items-center gap-x-4 gap-y-2 px-3 py-3">
+    <article className="flex min-h-10 flex-wrap items-center gap-x-4 gap-y-2 px-3 py-3">
       <span className="grid size-11 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground">
         <Icon className="size-5" aria-hidden />
       </span>
