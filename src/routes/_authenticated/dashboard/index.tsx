@@ -1,11 +1,9 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
-import { motion, useReducedMotion } from 'motion/react'
 import { useRef } from 'react'
 import { PromptComposer } from './-components/home/prompt-composer'
 import type { StartAction } from './-components/home/start-cards'
 import { MediaGrid } from './-components/home/media-grid'
 import type { MediaItem } from './-components/home/media-grid'
-import { stagger } from '#/utils/dashboard-contants'
 import { HomeEmpty } from './-components/home/home-empty'
 import { userObjectConstructor } from '#/helpers/user-object-constructor'
 import type {
@@ -24,7 +22,6 @@ function RouteComponent() {
 
   const navigate = useNavigate()
   const { firstName, name } = userObjectConstructor({ user: auth })
-  const reduceMotion = useReducedMotion()
   const composerRef = useRef<PromptComposerHandle>(null)
   const createProject = useCreateProject()
 
@@ -70,12 +67,7 @@ function RouteComponent() {
   const UserName = firstName || name
 
   return (
-    <motion.div
-      variants={stagger}
-      initial={reduceMotion ? false : 'hidden'}
-      animate="show"
-      className="flex min-h-full flex-col"
-    >
+    <div className="flex min-h-full flex-col">
       <main className="flex flex-1 flex-col px-4 md:px-6">
         {media.length === 0 ? (
           <HomeEmpty firstName={UserName} onPick={handlePick} />
@@ -92,6 +84,6 @@ function RouteComponent() {
           isCreating={createProject.isPending}
         />
       </div>
-    </motion.div>
+    </div>
   )
 }
