@@ -7,7 +7,7 @@ import { imageLabel, ImagePreview } from './image-preview'
 import NoImages from './no-images'
 
 export const image_gallery_grid =
-  'image-gallery-grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6'
+  'grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6'
 
 export function ImageGallery() {
   const {
