@@ -1,9 +1,10 @@
 import { imagesQuery } from '#/features/querries.ts/image-query'
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query'
-import { Images, Loader2Icon } from 'lucide-react'
+import { Loader2Icon } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useState } from 'react'
 import { imageLabel, ImagePreview } from './image-preview'
+import NoImages from './no-images'
 
 export const image_gallery_grid =
   'image-gallery-grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6'
@@ -25,15 +26,7 @@ export function ImageGallery() {
   const openIndex = images.findIndex((image) => image.id === openId)
 
   if (images.length === 0 && !hasNextPage) {
-    return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-3 py-16 text-center">
-        <Images className="size-8 text-muted-foreground" aria-hidden />
-        <h1 className="font-display text-xl">No images yet</h1>
-        <p className="text-sm text-muted-foreground">
-          Product photos you add to a project show up here.
-        </p>
-      </div>
-    )
+    return <NoImages />
   }
 
   return (
