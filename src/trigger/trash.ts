@@ -9,10 +9,12 @@ export const deleteFilesTask = task({
   run: async () => ({ files: await deleteQueuedFiles() }),
 })
 
-/** Daily at 03:00 UTC: empties old Trash and picks up any files left over. */
 export const emptyTrashTask = schedules.task({
   id: 'empty-trash',
-  cron: '0 3 * * *',
+  cron: {
+    pattern: '0 3 * * *',
+    window: '60m',
+  },
   run: async () => {
     const projects = await purgeExpiredProjects(TRASH_DAYS)
     const files = await deleteQueuedFiles(1000)

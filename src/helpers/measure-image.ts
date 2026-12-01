@@ -1,3 +1,5 @@
+import { env } from '#/lib/env/server'
+
 export async function measureImage(file: File) {
   const url = URL.createObjectURL(file)
 
@@ -28,3 +30,7 @@ export async function measureImage(file: File) {
 //     return {}
 //   }
 // }
+
+export function imageUrlConstructor(storageKey: string) {
+  return `${env.TIGRIS_STORAGE_ENDPOINT}/${storageKey}`
+}

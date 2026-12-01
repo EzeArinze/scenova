@@ -7,7 +7,7 @@ import { id } from './schema'
 const READ_URL_SECONDS = 60 * 60
 
 /** Signed read URL for a private object, or null if it cannot be signed. */
-async function signRead(storageKey: string) {
+export async function signRead(storageKey: string) {
   const { data, error } = await getPresignedUrl(storageKey, {
     operation: 'get',
     expiresIn: READ_URL_SECONDS,
