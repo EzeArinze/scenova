@@ -28,25 +28,6 @@ function DashboardLayout() {
       <SidebarInset>
         <header className="flex h-14 shrink-0 items-center justify-between gap-2 px-4">
           <SidebarTrigger aria-label="Toggle sidebar" />
-          {/* <Tooltip>
-            <TooltipTrigger
-              render={
-                <Link
-                  to="/dashboard/trash"
-                  activeOptions={{ exact: true }}
-                  className={buttonVariants({
-                    variant: 'ghost',
-                    className: '',
-                  })}
-                >
-                  <Trash className="size-4" />
-                </Link>
-              }
-            ></TooltipTrigger>
-            <TooltipContent>
-              <p>Trash</p>
-            </TooltipContent>
-          </Tooltip>*/}
           <Link
             to="/dashboard/trash"
             activeOptions={{ exact: true }}

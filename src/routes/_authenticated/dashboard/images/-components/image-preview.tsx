@@ -1,15 +1,8 @@
 import type { ImageItem } from '#/features/querries.ts/image-query'
+import { dateFormat } from '#/utils/dashboard-contants'
 import { Link } from '@tanstack/react-router'
 import { ChevronLeft, ChevronRight, ExternalLink, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
-
-// Fixed locale and zone, so server and browser print the same text.
-const dateFormat = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'UTC',
-})
 
 export function imageLabel(image: ImageItem) {
   const kind = image.kind === 'still' ? 'Scene still' : 'Product photo'

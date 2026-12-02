@@ -4,6 +4,7 @@ import { Image, LayoutTemplate, Trash2, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { useTrashProject } from '#/features/mutations/use-trash-project'
 import type { ProjectListItem } from '#/features/querries.ts/get-projects-query'
+import { dateFormat } from '#/utils/dashboard-contants'
 
 const STATUS: Record<
   ProjectListItem['status'],
@@ -31,20 +32,13 @@ const MODE: Record<
   template: { label: 'Template ad', icon: LayoutTemplate },
 }
 
-// Fixed locale and zone, so server and browser print the same text.
-const dateFormat = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'UTC',
-})
-
 const button =
   'rounded-full px-3 py-1.5 text-sm font-medium transition-[scale] duration-150 active:scale-[0.97] disabled:opacity-50'
 
 export function ProjectCard({ project }: { project: ProjectListItem }) {
   const [confirming, setConfirming] = useState(false)
   const trash = useTrashProject()
+
   const status = STATUS[project.status]
   const { label: modeLabel, icon: ModeIcon } = MODE[project.mode]
   const title = project.title || 'Untitled ad'

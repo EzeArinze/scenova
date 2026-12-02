@@ -5,5 +5,5 @@ export const Route = createFileRoute('/_authenticated/dashboard/avatar/')({
 })
 
 function RouteComponent() {
-  return <div>Hello "/_authenticated/dashboard/avatar/"!</div>
+  return <div>NExt Implementation!</div>
 }

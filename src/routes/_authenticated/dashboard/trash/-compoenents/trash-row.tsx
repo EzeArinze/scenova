@@ -3,6 +3,7 @@ import { Image, LayoutTemplate, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { useTrashActions } from '#/features/mutations/use-trash-actions'
 import type { TrashItem } from '#/features/querries.ts/trash-queries'
+import { dateFormat } from '#/utils/dashboard-contants'
 
 const ICON: Record<TrashItem['mode'], typeof Image> = {
   photo: Image,
@@ -10,20 +11,13 @@ const ICON: Record<TrashItem['mode'], typeof Image> = {
   template: LayoutTemplate,
 }
 
-// Fixed locale and zone, so server and browser print the same text.
-const dateFormat = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'UTC',
-})
-
 const button =
   'rounded-full px-3 py-1.5 text-sm font-medium transition-[scale] duration-150 active:scale-[0.97] disabled:opacity-50'
 
 export function TrashRow({ project }: { project: TrashItem }) {
   const [confirming, setConfirming] = useState(false)
   const { restore, purge } = useTrashActions(project.id)
+
   const Icon = ICON[project.mode]
   const title = project.title || 'Untitled ad'
   const busy = restore.isPending || purge.isPending
