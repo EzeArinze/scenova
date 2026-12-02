@@ -7,7 +7,6 @@ import { ProjectListError } from '#/components/project-list-error'
 
 export const Route = createFileRoute('/_authenticated/dashboard/projects/')({
   loader: ({ context }) => {
-    // Not awaited: Suspense handles the waiting, the boundary handles errors.
     void context.queryClient.infiniteQuery(projectsListQuery).catch(() => {})
   },
   component: RouteComponent,
