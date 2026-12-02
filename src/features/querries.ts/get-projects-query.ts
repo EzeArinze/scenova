@@ -16,6 +16,7 @@ export const projectsListQuery = infiniteQueryOptions({
   initialPageParam: undefined as
     NonNullable<ProjectsPage['nextCursor']> | undefined,
   getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
+  staleTime: 5 * 60 * 1000,
 })
 
 // import { queryOptions } from '@tanstack/react-query'

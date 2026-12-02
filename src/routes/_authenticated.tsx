@@ -11,6 +11,5 @@ export const Route = createFileRoute('/_authenticated')({
 
     return { auth: session.user }
   },
-  staleTime: 500,
   component: () => <Outlet />,
 })
