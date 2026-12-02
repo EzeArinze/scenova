@@ -26,8 +26,7 @@ export function ProjectList() {
   if (projects.length === 0 && !hasNextPage) return <ProjectEmpty />
 
   return (
-    <div className="flex flex-col gap-6 py-6">
-      <h1 className="font-display text-2xl">Projects</h1>
+    <>
       <ul className={liststyle}>
         {projects.map((project, index) => (
           <motion.li
@@ -67,6 +66,6 @@ export function ProjectList() {
           )}
         </button>
       )}
-    </div>
+    </>
   )
 }

@@ -30,9 +30,7 @@ export function ImageGallery() {
   }
 
   return (
-    <div className="flex flex-col gap-6 py-6">
-      <h1 className="font-display text-2xl">Images</h1>
-
+    <>
       <motion.ul
         className={image_gallery_grid}
         initial={reduceMotion ? false : { opacity: 0, y: 8 }}
@@ -94,6 +92,6 @@ export function ImageGallery() {
           }
         />
       )}
-    </div>
+    </>
   )
 }

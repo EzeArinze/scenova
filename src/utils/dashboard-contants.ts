@@ -1,6 +1,6 @@
 import { linkOptions } from '@tanstack/react-router'
 import {
-  Clapperboard,
+  // Clapperboard,
   Film,
   FolderKanban,
   ImagesIcon,
@@ -19,11 +19,11 @@ export const NAV = [
         icon: LayoutDashboard,
         activeOptions: { exact: true },
       },
-      {
-        to: '/dashboard/all-media',
-        label: 'All Media',
-        icon: Clapperboard,
-      },
+      // {
+      //   to: '/dashboard/all-media',
+      //   label: 'All Media',
+      //   icon: Clapperboard,
+      // },
       { to: '/dashboard/images', label: 'Images', icon: ImagesIcon },
       { to: '/dashboard/videos', label: 'Videos', icon: Film },
     ]),
