@@ -16,6 +16,7 @@ export function DraftingView({ project }: { project: Project }) {
   const api = useProjectActions(project.id)
   const [correcting, setCorrecting] = useState(false)
   const [nameDraft, setNameDraft] = useState('')
+
   const anyAnswer = brief.platform !== null || brief.tone !== null
   const remaining = Math.max(plannedScenes - scenes.length, 0)
 

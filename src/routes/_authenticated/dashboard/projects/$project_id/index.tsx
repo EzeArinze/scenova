@@ -8,6 +8,7 @@ import { ProjectError } from '../../-components/project-error'
 import ProjectView from '../-components/project-view'
 import { Suspense } from 'react'
 import { noop } from '@tanstack/react-query'
+import ProjectDetailsSkeleton from '#/components/skeleton/project-details-skeleton'
 
 export const Route = createFileRoute(
   '/_authenticated/dashboard/projects/$project_id/',
@@ -28,7 +29,7 @@ function RouteComponent() {
   const { project_id } = Route.useParams()
 
   return (
-    <Suspense fallback={<div>Data Loading...</div>}>
+    <Suspense fallback={<ProjectDetailsSkeleton />}>
       <ProjectView project_id={project_id} />
     </Suspense>
   )

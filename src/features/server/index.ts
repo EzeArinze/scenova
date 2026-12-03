@@ -2,6 +2,7 @@ import db from '#/db'
 import { project, scene } from '#/db/schema'
 import { and, eq } from 'drizzle-orm'
 import { userLiveProjects } from './helpers'
+import { getPresignedUrl } from '@tigrisdata/storage'
 
 const MIN_SCENE_SECONDS = 3
 const MAX_SCENE_SECONDS = 8
@@ -40,3 +41,13 @@ export async function requireScene(sceneId: string, userId: string) {
 
 export const clampSeconds = (n: number) =>
   Math.min(MAX_SCENE_SECONDS, Math.max(MIN_SCENE_SECONDS, Math.round(n)))
+
+const READ_URL_SECONDS = 60 * 60
+
+export async function signRead(storageKey: string) {
+  const { data, error } = await getPresignedUrl(storageKey, {
+    operation: 'get',
+    expiresIn: READ_URL_SECONDS,
+  })
+  return error || !data ? null : data.url
+}

@@ -1,19 +1,8 @@
 import { createServerFn } from '@tanstack/react-start'
-import { getPresignedUrl } from '@tigrisdata/storage'
 import db from '#/db'
 import { UnauthorizedMiddleware } from '#/middleware/middleware'
 import { id } from './schema'
-
-const READ_URL_SECONDS = 60 * 60
-
-/** Signed read URL for a private object, or null if it cannot be signed. */
-export async function signRead(storageKey: string) {
-  const { data, error } = await getPresignedUrl(storageKey, {
-    operation: 'get',
-    expiresIn: READ_URL_SECONDS,
-  })
-  return error || !data ? null : data.url
-}
+import { signRead } from '..'
 
 export const getProject = createServerFn({ method: 'GET' })
   .middleware([UnauthorizedMiddleware])

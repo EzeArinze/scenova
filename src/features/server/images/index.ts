@@ -9,7 +9,7 @@ import {
   encodeCursor,
 } from '#/features/server/projects/lib/cursor'
 import { UnauthorizedMiddleware } from '#/middleware/middleware'
-import { signRead } from '../projects/get_project'
+import { signRead } from '..'
 
 const params = z.object({
   limit: z.number().int().min(1).max(48).default(24),
