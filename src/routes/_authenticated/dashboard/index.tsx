@@ -2,8 +2,8 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useRef } from 'react'
 import { PromptComposer } from './-components/home/prompt-composer'
 import type { StartAction } from './-components/home/start-cards'
-import { MediaGrid } from './-components/home/media-grid'
-import type { MediaItem } from './-components/home/media-grid'
+// import { MediaGrid } from './-components/home/media-grid'
+// import type { MediaItem } from './-components/home/media-grid'
 import { HomeEmpty } from './-components/home/home-empty'
 import { userObjectConstructor } from '#/helpers/user-object-constructor'
 import type {
@@ -24,9 +24,6 @@ function RouteComponent() {
   const { firstName, name } = userObjectConstructor({ user: auth })
   const composerRef = useRef<PromptComposerHandle>(null)
   const createProject = useCreateProject()
-
-  // TODO: replace with the real loader (projects + assets, filtered by `query`).
-  const media: MediaItem[] = []
 
   function handlePick(action: StartAction) {
     if (action === 'photo') composerRef.current?.openFilePicker()
@@ -69,11 +66,7 @@ function RouteComponent() {
   return (
     <div className="flex min-h-full flex-col">
       <main className="flex flex-1 flex-col px-4 md:px-6">
-        {media.length === 0 ? (
-          <HomeEmpty firstName={UserName} onPick={handlePick} />
-        ) : (
-          <MediaGrid items={media} />
-        )}
+        <HomeEmpty firstName={UserName} onPick={handlePick} />
       </main>
 
       <div className="sticky bottom-0 bg-linear-to-t from-background via-background to-transparent px-4 pt-6 pb-4 md:px-6">

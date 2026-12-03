@@ -1,9 +1,6 @@
 import { queryOptions } from '@tanstack/react-query'
-import {
-  getProject,
-  getProjectPhotos,
-  listPresenters,
-} from '../server/projects/get_project'
+import { getProject, getProjectPhotos } from '../server/projects/get_project'
+import { listPresenters } from '../server/avatar/list-presenter'
 
 const PHOTO_STALE_MS = 45 * 60 * 1000
 

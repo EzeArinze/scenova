@@ -51,23 +51,3 @@ export const getProjectPhotos = createServerFn({ method: 'GET' })
     )
     return photos.filter((p): p is NonNullable<typeof p> => p !== null)
   })
-
-export const listPresenters = createServerFn({ method: 'GET' })
-  .middleware([UnauthorizedMiddleware])
-  .handler(async ({ context }) => {
-    const { id } = context.user
-
-    const rows = await db.query.presenter.findMany({
-      where: (p, { or, isNull, eq }) => or(isNull(p.userId), eq(p.userId, id)),
-      orderBy: (p, { asc }) => asc(p.createdAt),
-    })
-
-    return Promise.all(
-      rows.map(async (r) => ({
-        id: r.id,
-        name: r.name,
-        description: r.description,
-        imageUrl: await signRead(r.storageKey),
-      })),
-    )
-  })
