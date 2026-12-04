@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { EditAvatarDialog } from '#/components/avatars/edit-avatar-dialog'
 import { useDeletePresenter } from '#/features/mutations/use-delete-presenter'
 import type { Presenter } from '#/types/project-types'
+import { Button } from '#/components/ui/button'
 
 const button =
   'rounded-full px-3 py-1.5 text-sm font-medium transition-[scale] duration-150 active:scale-[0.97] disabled:opacity-50'
@@ -51,22 +52,24 @@ export function AvatarTile({ avatar }: { avatar: Presenter }) {
               '[@media(hover:hover)_and_(pointer:fine)]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-focus-within:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100',
             )}
           >
-            <button
+            <Button
               type="button"
+              variant="ghost"
               aria-label={`Edit ${avatar.name}`}
               onClick={() => setEditing(true)}
               className="grid size-9 place-items-center rounded-full bg-background/80 text-foreground backdrop-blur transition-[scale] duration-150 active:scale-[0.97]"
             >
               <Pencil className="size-4" aria-hidden />
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
+              variant="ghost"
               aria-label={`Delete ${avatar.name}`}
               onClick={() => setConfirming(true)}
-              className="grid size-9 place-items-center rounded-full bg-background/80 text-foreground backdrop-blur transition-[scale] duration-150 active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:text-destructive"
+              className="grid size-9 place-items-center rounded-full bg-background/80 text-foreground backdrop-blur transition-[scale] duration-150 active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:text-destructive hover:bg-destructive/60"
             >
               <Trash2 className="size-4" aria-hidden />
-            </button>
+            </Button>
           </div>
         )}
       </div>
@@ -75,23 +78,25 @@ export function AvatarTile({ avatar }: { avatar: Presenter }) {
         <div className="flex flex-col gap-2">
           <p className="text-sm">Delete {avatar.name}?</p>
           <div className="flex gap-2">
-            <button
+            <Button
               type="button"
+              variant="ghost"
               autoFocus
               disabled={busy}
               onClick={() => setConfirming(false)}
               className={cn(button, 'bg-muted')}
             >
               Keep
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="destructive"
               type="button"
               disabled={busy}
               onClick={() => remove.mutate()}
               className={cn(button, 'bg-destructive/15 text-destructive')}
             >
               {busy ? 'Deleting' : 'Delete'}
-            </button>
+            </Button>
           </div>
         </div>
       ) : (

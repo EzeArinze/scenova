@@ -7,6 +7,7 @@ import { MIN_AVATAR_SIDE } from '#/features/server/avatar'
 import { checkPhoto } from '#/helpers/check-photo'
 import { useCreatePresenter } from '#/features/mutations/use-create-avatar'
 import { useRouteContext } from '@tanstack/react-router'
+import { Button } from '../ui/button'
 
 export function AddAvatarDialog({ onClose }: { onClose: () => void }) {
   const {
@@ -139,21 +140,22 @@ export function AddAvatarDialog({ onClose }: { onClose: () => void }) {
         )}
 
         <div className="flex justify-end gap-2">
-          <button
+          <Button
             type="button"
+            variant="outline"
             disabled={busy}
             onClick={onClose}
             className={cn(dialogButton, 'bg-muted')}
           >
             Cancel
-          </button>
-          <button
+          </Button>
+          <Button
             type="submit"
             disabled={!ready}
             className={cn(dialogButton, 'bg-primary text-primary-foreground')}
           >
             Add avatar
-          </button>
+          </Button>
         </div>
       </form>
     </Modal>

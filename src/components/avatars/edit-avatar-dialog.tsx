@@ -4,6 +4,7 @@ import { useUpdatePresenter } from '#/features/mutations/use-update-presenter'
 import type { Presenter } from '#/types/project-types'
 import { dialogButton, NameAndDescription } from './fields'
 import { Modal } from './modal'
+import { Button } from '../ui/button'
 
 export function EditAvatarDialog({
   avatar,
@@ -14,7 +15,9 @@ export function EditAvatarDialog({
 }) {
   const [name, setName] = useState(avatar.name)
   const [description, setDescription] = useState(avatar.vibe)
+
   const update = useUpdatePresenter(avatar.id)
+
   const busy = update.isPending
   const changed =
     name.trim() !== avatar.name || description.trim() !== avatar.vibe
@@ -50,21 +53,22 @@ export function EditAvatarDialog({
         )}
 
         <div className="flex justify-end gap-2">
-          <button
+          <Button
             type="button"
+            variant="outline"
             disabled={busy}
             onClick={onClose}
             className={cn(dialogButton, 'bg-muted')}
           >
             Cancel
-          </button>
-          <button
+          </Button>
+          <Button
             type="submit"
             disabled={busy || !changed || name.trim().length === 0}
             className={cn(dialogButton, 'bg-primary text-primary-foreground')}
           >
             {busy ? 'Saving' : 'Save'}
-          </button>
+          </Button>
         </div>
       </form>
     </Modal>

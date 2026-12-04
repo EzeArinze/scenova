@@ -10,10 +10,8 @@ import { SceneCard } from '../$project_id/-components/scene-card'
 import { BriefCard, FormatCard, GenerateCard } from './side-panel'
 import { OmittedClaimsNote } from './omitted-claims-note'
 
-/** How many suggested presenters to show before "Browse all" exists. */
 const SUGGESTED_COUNT = 3
 
-/** The editable plan, shown once drafting has finished. */
 export function StoryboardView({
   project,
   presenters,
