@@ -4,6 +4,7 @@ import { eq } from 'drizzle-orm'
 
 export const MAX_PRESENTERS = 5
 export const MAX_AVATAR_BYTES = 5 * 1024 * 1024
+export const MIN_AVATAR_SIDE = 512
 export const NAME_MAX = 40
 export const DESCRIPTION_MAX = 120
 

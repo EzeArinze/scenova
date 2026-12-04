@@ -14,7 +14,7 @@ const params = z.object({ projectId: z.uuid() })
 export const getTrash = createServerFn({ method: 'GET' })
   .middleware([UnauthorizedMiddleware])
   .handler(async ({ context }) => {
-    return db
+    const trash = db
       .select({
         id: project.id,
         title: project.title,
@@ -26,7 +26,9 @@ export const getTrash = createServerFn({ method: 'GET' })
         and(eq(project.userId, context.user.id), isNotNull(project.deletedAt)),
       )
       .orderBy(desc(project.deletedAt))
-      .limit(100)
+      .limit(50)
+
+    return trash
   })
 
 export const restoreProject = createServerFn({ method: 'POST' })
