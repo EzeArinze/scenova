@@ -78,7 +78,6 @@ function toSceneView(row: SceneRowInput, index: number, p: ProjectRowInput) {
   return scene
 }
 
-// Stable colour for a presenter with no image, so the card is never blank.
 function gradientFor(id: string) {
   let h = 0
   for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0
