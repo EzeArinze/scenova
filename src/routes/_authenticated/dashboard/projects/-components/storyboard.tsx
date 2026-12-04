@@ -9,8 +9,9 @@ import { PresenterPicker } from '../$project_id/-components/presenter-picker'
 import { SceneCard } from '../$project_id/-components/scene-card'
 import { BriefCard, FormatCard, GenerateCard } from './side-panel'
 import { OmittedClaimsNote } from './omitted-claims-note'
-
-const SUGGESTED_COUNT = 3
+import { useState } from 'react'
+import { AddAvatarDialog } from '#/components/avatars/add-avatar-dialog'
+import { MAX_PRESENTERS } from '#/features/server/avatar'
 
 export function StoryboardView({
   project,
@@ -23,20 +24,15 @@ export function StoryboardView({
 }) {
   const { scenes } = project
   const api = useProjectActions(project.id)
-  const presenter = presenters.find((p) => p.id === project.presenterId) ?? null
-  // A few suggestions, plus the chosen one if it is further down the list.
-  const suggested = presenters.slice(0, SUGGESTED_COUNT)
 
-  const presenterOptions =
-    presenter && !suggested.includes(presenter)
-      ? [...suggested, presenter]
-      : suggested
+  const [addingAvatar, setAddingAvatar] = useState(false)
+
+  const presenter = presenters.find((p) => p.id === project.presenterId) ?? null
 
   const totalSeconds = scenes.reduce((sum, s) => sum + s.seconds, 0)
   const credits = creditsFor(totalSeconds, project.versions)
   const showPresenterPicker = project.mode === 'ugc'
 
-  // Time range per scene, from a running total.
   let elapsed = 0
   const ranges = scenes.map((s) => {
     const start = elapsed
@@ -65,11 +61,21 @@ export function StoryboardView({
                   </span>
                 </div>
                 <PresenterPicker
-                  options={presenterOptions}
+                  options={presenters}
                   value={project.presenterId}
                   onChange={api.setPresenter}
-                  // TODO: pass onBrowse once the Avatars library page exists.
+                  onAdd={
+                    presenters.length < MAX_PRESENTERS
+                      ? () => setAddingAvatar(true)
+                      : undefined
+                  }
                 />
+                {addingAvatar && (
+                  <AddAvatarDialog
+                    onClose={() => setAddingAvatar(false)}
+                    onCreated={(id) => api.setPresenter(id)}
+                  />
+                )}
               </motion.section>
             )}
 

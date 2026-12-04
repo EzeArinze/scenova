@@ -9,7 +9,13 @@ import { useCreatePresenter } from '#/features/mutations/use-create-avatar'
 import { useRouteContext } from '@tanstack/react-router'
 import { Button } from '../ui/button'
 
-export function AddAvatarDialog({ onClose }: { onClose: () => void }) {
+export function AddAvatarDialog({
+  onClose,
+  onCreated,
+}: {
+  onClose: () => void
+  onCreated?: (id: string) => void
+}) {
   const {
     auth: { id },
   } = useRouteContext({ from: '/_authenticated/dashboard/avatar/' })
@@ -56,7 +62,12 @@ export function AddAvatarDialog({ onClose }: { onClose: () => void }) {
           setProgress(0)
           create.mutate(
             { file, name, description, onProgress: setProgress },
-            { onSuccess: onClose },
+            {
+              onSuccess: (created) => {
+                onCreated?.(created.id)
+                onClose()
+              },
+            },
           )
         }}
       >

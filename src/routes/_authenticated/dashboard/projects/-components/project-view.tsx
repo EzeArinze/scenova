@@ -37,7 +37,6 @@ export default function ProjectView({ project_id }: { project_id: string }) {
     [data, photos],
   )
 
-  // Drafting gave up: say why and offer Try again (only when trying again can help).
   if (data.project.status === 'failed') {
     return (
       <FailedView
@@ -48,7 +47,6 @@ export default function ProjectView({ project_id }: { project_id: string }) {
     )
   }
 
-  // Generating and done have no screens yet (later steps).
   if (!project) {
     return (
       <div className="grid min-h-full place-items-center px-4 py-20 text-center">
