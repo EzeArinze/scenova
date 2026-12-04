@@ -6,13 +6,16 @@ import { toPresenterView } from '#/helpers/to-project'
 import { MAX_PRESENTERS } from '#/features/server/avatar'
 import { AddButton } from './add-avatar-button'
 import { AvatarTile } from './avatar-tiles'
+import { useState } from 'react'
+import { AddAvatarDialog } from '#/components/avatars/add-avatar-dialog'
 
 export const avatar_library_grid =
   'grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5'
 
-export function AvatarLibrary({ onAdd }: { onAdd?: () => void }) {
+export function AvatarLibrary() {
   const { data } = useSuspenseQuery(presentersQuery())
   const reduceMotion = useReducedMotion()
+  const [adding, setAdding] = useState(false)
 
   const avatars = data.filter((row) => !row.builtIn).map(toPresenterView)
   const atLimit = avatars.length >= MAX_PRESENTERS
@@ -27,7 +30,9 @@ export function AvatarLibrary({ onAdd }: { onAdd?: () => void }) {
             used.
           </p>
         </div>
-        {avatars.length > 0 && <AddButton onAdd={onAdd} disabled={atLimit} />}
+        {avatars.length > 0 && (
+          <AddButton onAdd={() => setAdding(true)} disabled={atLimit} />
+        )}
       </header>
 
       {avatars.length === 0 ? (
@@ -39,7 +44,7 @@ export function AvatarLibrary({ onAdd }: { onAdd?: () => void }) {
               Add a photo of the person who will present your UGC ads.
             </p>
           </div>
-          <AddButton onAdd={onAdd} disabled={false} />
+          <AddButton onAdd={() => setAdding(true)} disabled={false} />
         </div>
       ) : (
         <>
@@ -66,6 +71,7 @@ export function AvatarLibrary({ onAdd }: { onAdd?: () => void }) {
           </ul>
         </>
       )}
+      {adding && <AddAvatarDialog onClose={() => setAdding(false)} />}
     </div>
   )
 }

@@ -1,6 +1,7 @@
 import { cn } from 'cn'
-import { Trash2 } from 'lucide-react'
+import { Pencil, Trash2 } from 'lucide-react'
 import { useState } from 'react'
+import { EditAvatarDialog } from '#/components/avatars/edit-avatar-dialog'
 import { useDeletePresenter } from '#/features/mutations/use-delete-presenter'
 import type { Presenter } from '#/types/project-types'
 
@@ -9,6 +10,8 @@ const button =
 
 export function AvatarTile({ avatar }: { avatar: Presenter }) {
   const [confirming, setConfirming] = useState(false)
+  const [editing, setEditing] = useState(false)
+
   const remove = useDeletePresenter(avatar.id)
 
   const busy = remove.isPending || remove.isSuccess
@@ -41,18 +44,30 @@ export function AvatarTile({ avatar }: { avatar: Presenter }) {
         )}
 
         {!confirming && (
-          <button
-            type="button"
-            aria-label={`Delete ${avatar.name}`}
-            onClick={() => setConfirming(true)}
+          <div
             className={cn(
-              'absolute top-2 right-2 grid size-9 place-items-center rounded-full bg-background/80 text-foreground backdrop-blur transition-[scale,opacity] duration-150 active:scale-[0.97] focus-visible:opacity-100',
+              'absolute top-2 right-2 flex gap-2 transition-opacity duration-150',
               // Hidden until hover on mouse devices. Always shown on touch.
-              '[@media(hover:hover)_and_(pointer:fine)]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:hover:text-destructive',
+              '[@media(hover:hover)_and_(pointer:fine)]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-focus-within:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100',
             )}
           >
-            <Trash2 className="size-4" aria-hidden />
-          </button>
+            <button
+              type="button"
+              aria-label={`Edit ${avatar.name}`}
+              onClick={() => setEditing(true)}
+              className="grid size-9 place-items-center rounded-full bg-background/80 text-foreground backdrop-blur transition-[scale] duration-150 active:scale-[0.97]"
+            >
+              <Pencil className="size-4" aria-hidden />
+            </button>
+            <button
+              type="button"
+              aria-label={`Delete ${avatar.name}`}
+              onClick={() => setConfirming(true)}
+              className="grid size-9 place-items-center rounded-full bg-background/80 text-foreground backdrop-blur transition-[scale] duration-150 active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:text-destructive"
+            >
+              <Trash2 className="size-4" aria-hidden />
+            </button>
+          </div>
         )}
       </div>
 
@@ -86,6 +101,9 @@ export function AvatarTile({ avatar }: { avatar: Presenter }) {
             {avatar.vibe || 'No description'}
           </p>
         </div>
+      )}
+      {editing && (
+        <EditAvatarDialog avatar={avatar} onClose={() => setEditing(false)} />
       )}
     </article>
   )
