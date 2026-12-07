@@ -4,9 +4,10 @@ import { tanstackStartCookies } from 'better-auth/tanstack-start'
 import { magicLink } from 'better-auth/plugins'
 import { tasks } from '@trigger.dev/sdk'
 import db from '#/db'
-import { accountCleanup } from '#/db/schema'
-import { assertCanDeleteAccount } from '#/features/account/assert-can-delete'
-import type { deleteUserFilesTask } from '#/trigger/account'
+import {
+  assertCanDeleteAccount,
+  initializeAccountCleanUp,
+} from '#/features/account/assert-can-delete'
 import { env } from './env/server'
 import { APIError, createAuthMiddleware } from 'better-auth/api'
 
@@ -30,27 +31,19 @@ export const auth = betterAuth({
   user: {
     deleteUser: {
       enabled: true,
-
       sendDeleteAccountVerification: async ({ user, url }) => {
         console.log(user.email, url)
       },
-      // Throwing here stops the deletion.
+
       beforeDelete: async (user) => {
         await assertCanDeleteAccount(user.id)
 
-        await db
-          .insert(accountCleanup)
-          .values({ userId: user.id })
-          .onConflictDoNothing()
+        await initializeAccountCleanUp({ userId: user.id })
       },
       afterDelete: async (user) => {
         try {
-          await tasks.trigger<typeof deleteUserFilesTask>('delete-user-files', {
-            userId: user.id,
-          })
-        } catch (error) {
-          console.error('Could not start delete-user-files', error)
-        }
+          await tasks.trigger('delete-user-files', { userId: user.id })
+        } catch {}
       },
     },
   },
@@ -61,7 +54,12 @@ export const auth = betterAuth({
   },
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
-      if (ctx.body?.email && ctx.body?.email.endsWith('@example.com')) {
+      const email =
+        typeof ctx.body?.email === 'string'
+          ? ctx.body.email.trim().toLowerCase()
+          : ''
+
+      if (/@([a-z0-9-]+\.)*example\.(com|org|net)$/.test(email)) {
         throw new APIError('BAD_REQUEST', {
           message: 'Email must be a real one',
         })

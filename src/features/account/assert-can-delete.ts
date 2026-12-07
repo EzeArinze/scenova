@@ -1,7 +1,7 @@
 import { APIError } from 'better-auth/api'
 import { and, eq } from 'drizzle-orm'
 import db from '#/db'
-import { project } from '#/db/schema'
+import { accountCleanup, project } from '#/db/schema'
 
 export async function assertCanDeleteAccount(userId: string) {
   const [rendering] = await db
@@ -15,4 +15,8 @@ export async function assertCanDeleteAccount(userId: string) {
       message: `"${rendering.title || 'Untitled ad'}" is still rendering. Wait for it to finish, then try again.`,
     })
   }
+}
+
+export async function initializeAccountCleanUp({ userId }: { userId: string }) {
+  await db.insert(accountCleanup).values({ userId }).onConflictDoNothing()
 }
