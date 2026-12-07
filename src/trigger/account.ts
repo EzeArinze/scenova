@@ -10,7 +10,6 @@ export const deleteUserFilesTask = task({
   run: async ({ userId }: { userId: string }) => sweepUserFiles(userId),
 })
 
-/** Daily at 04:00 UTC: finishes any cleanup that did not run or did not finish. */
 export const accountCleanupTask = schedules.task({
   id: 'account-cleanup',
   cron: '0 4 * * *',

@@ -66,8 +66,8 @@ importers:
         specifier: ^3.23.0
         version: 3.23.0
       '@trigger.dev/sdk':
-        specifier: 4.8.10
-        version: 4.8.10(react@19.3.0)(supports-color@7.2.0)(zod@4.6.7)
+        specifier: 4.9.3
+        version: 4.9.3(react@19.3.0)(supports-color@7.2.0)(zod@4.6.7)
       better-auth:
         specifier: ^1.5.3
         version: 1.7.7(@opentelemetry/api@1.9.1)(@tanstack/react-start@1.169.2(esbuild@0.28.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(rolldown@1.2.14)(supports-color@7.2.0)(vite@8.3.4(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@neondatabase/serverless@1.2.0)(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(kysely@0.29.6)(pg@8.23.1))(pg@8.23.1)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(solid-js@1.9.17)
@@ -133,8 +133,8 @@ importers:
         specifier: ^1.132.0
         version: 1.167.43(supports-color@7.2.0)
       '@trigger.dev/build':
-        specifier: 4.8.10
-        version: 4.8.10(supports-color@7.2.0)(typescript@6.0.3)(zod@4.6.7)
+        specifier: 4.9.3
+        version: 4.9.3(supports-color@7.2.0)(typescript@6.0.3)(zod@4.6.7)
       '@types/node':
         specifier: ^22.10.2
         version: 22.20.5
@@ -2122,8 +2122,8 @@ packages:
   '@tigrisdata/storage@3.23.0':
     resolution: {integrity: sha512-H7EqK1f2DzYD8WTJnU54EQzTODq0wcVxEmb3fI2j4BVkQBrasHR7nCx6c1BdAh88f/yXpIzHEKYk6On+Lv3aVQ==}
 
-  '@trigger.dev/build@4.8.10':
-    resolution: {integrity: sha512-QcOipS9kTp2O5sXN7B4DBYf78NigpHfwcg97zw5Kk6Y9XpSw3ScRCbmqjfluVFTlsibZobAnqO/oJRcXhIe3Hg==}
+  '@trigger.dev/build@4.9.3':
+    resolution: {integrity: sha512-e/gOwJYmTZJh2A4Aty6yvXyC5zJIOwXObY96m807+V3ITnIkKWDifGM2ylkETatmXBtI+LB8v9GiL9Wz2LBFOQ==}
     engines: {node: '>=18.20.0'}
     peerDependencies:
       '@typescript/typescript6': ^6.0.0
@@ -2134,14 +2134,14 @@ packages:
       typescript:
         optional: true
 
-  '@trigger.dev/core@4.8.10':
-    resolution: {integrity: sha512-ESsLtOPJVbsfL2CkuHWZepluMDtym/GE2jAxY49widr2alMwnaxzXPAQrQ4U06ET9VEsPmXkK619lVtC7mpXtg==}
+  '@trigger.dev/core@4.9.3':
+    resolution: {integrity: sha512-ZM8UOSYfXp5lBYQj5pQZBGhqOsR0UavI+KVf27BXoZsfLACRc4GlPLeieqbv43YQ5GvJ2yNkdorh75xb80kneQ==}
     engines: {node: '>=18.20.0'}
     peerDependencies:
       zod: ^3.25.56 || ^4.0.0
 
-  '@trigger.dev/sdk@4.8.10':
-    resolution: {integrity: sha512-kroXEb2z5UmOiRkooOtRUvQ2wHI/H9KLyQVW4aOxt9RMh4eUJ+WBR3cdPtUQ/k9bg2VIf+6DvmfJV6aBrH34/g==}
+  '@trigger.dev/sdk@4.9.3':
+    resolution: {integrity: sha512-cgjBGU6DsnmdaxehVDf2MV9W+ftnQAtxTnJa+cxSDNcsANzxAGFO0Kc6f7nqx/RyWcf2a/ObdN1AzfO5hOpjPQ==}
     engines: {node: '>=18.20.0'}
     peerDependencies:
       '@ai-sdk/otel': '>=1.0.0-0 <2'
@@ -6971,10 +6971,10 @@ snapshots:
       '@smithy/signature-v4': 5.7.5
       dotenv: 17.4.2
 
-  '@trigger.dev/build@4.8.10(supports-color@7.2.0)(typescript@6.0.3)(zod@4.6.7)':
+  '@trigger.dev/build@4.9.3(supports-color@7.2.0)(typescript@6.0.3)(zod@4.6.7)':
     dependencies:
       '@prisma/config': 6.19.3
-      '@trigger.dev/core': 4.8.10(supports-color@7.2.0)(zod@4.6.7)
+      '@trigger.dev/core': 4.9.3(supports-color@7.2.0)(zod@4.6.7)
       mlly: 1.8.2
       pkg-types: 1.3.1
       tinyglobby: 0.2.17
@@ -6988,7 +6988,7 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@trigger.dev/core@4.8.10(supports-color@7.2.0)(zod@4.6.7)':
+  '@trigger.dev/core@4.9.3(supports-color@7.2.0)(zod@4.6.7)':
     dependencies:
       '@bugsnag/cuid': 3.2.2
       '@electric-sql/client': 1.3.0
@@ -7026,11 +7026,11 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@trigger.dev/sdk@4.8.10(react@19.3.0)(supports-color@7.2.0)(zod@4.6.7)':
+  '@trigger.dev/sdk@4.9.3(react@19.3.0)(supports-color@7.2.0)(zod@4.6.7)':
     dependencies:
       '@opentelemetry/api': 1.9.1
       '@opentelemetry/semantic-conventions': 1.41.1
-      '@trigger.dev/core': 4.8.10(supports-color@7.2.0)(zod@4.6.7)
+      '@trigger.dev/core': 4.9.3(supports-color@7.2.0)(zod@4.6.7)
       uncrypto: 0.1.3
       zod: 4.6.7
     optionalDependencies:
