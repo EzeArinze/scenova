@@ -3,7 +3,7 @@ import type { SyntheticEvent } from 'react'
 import { toast } from '#/components/ui/toast'
 import { authClient } from '#/lib/auth-client'
 import type { Provider } from '#/lib/auth/types'
-import { signInCheck, signUpCheck } from '#/z-schemas/auth.schema'
+import { signInCheck, signUpCheck } from '#/schemas/auth.schema'
 
 type AuthMode = 'signin' | 'signup'
 
