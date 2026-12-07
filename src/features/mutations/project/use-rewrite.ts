@@ -3,10 +3,10 @@ import {
   useMutationState,
   useQueryClient,
 } from '@tanstack/react-query'
-import { projectKeys } from '../querries.ts/project-querries'
-import { rewriteScene } from '../server/scene/rewrite-scene'
+import { projectKeys } from '../../querries.ts/project-querries'
+import { rewriteScene } from '../../server/scene/rewrite-scene'
 import { toast } from '#/components/ui/toast'
-import { reportEditError } from '.'
+import { reportEditError } from '..'
 
 const REWRITE_MESSAGES = {
   limit: 'You’ve used today’s rewrites. Try again tomorrow.',

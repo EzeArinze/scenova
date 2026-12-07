@@ -1,4 +1,4 @@
-import { useRetryDrafting } from '#/features/mutations/use-retry-drafting'
+import { useRetryDrafting } from '#/features/mutations/project/use-retry-drafting'
 import { Link } from '@tanstack/react-router'
 
 type Reason = 'unusable_photo' | 'busy' | 'error' | null

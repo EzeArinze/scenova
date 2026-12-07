@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from '#/components/ui/toast'
 import { projectKeys } from '#/features/querries.ts/project-querries'
-import { deletePresenter } from '../server/avatar/delete-presenter'
+import { deletePresenter } from '../../server/avatar/delete-presenter'
 
 export function useDeletePresenter(id: string) {
   const queryClient = useQueryClient()

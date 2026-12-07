@@ -2,8 +2,8 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { nanoid } from 'nanoid'
 import { projectKeys } from '#/features/querries.ts/project-querries'
 import { isAllowedImageType, makeUploadKey } from '#/utils/projects/image-rules'
-import { uploadFile } from '../image-s3-actions.ts/upload-file'
-import { createPresenter } from '../server/avatar/create-presenter'
+import { uploadFile } from '../../image-s3-actions.ts/upload-file'
+import { createPresenter } from '../../server/avatar/create-presenter'
 
 type Input = {
   file: File

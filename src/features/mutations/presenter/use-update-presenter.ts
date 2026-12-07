@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { projectKeys } from '#/features/querries.ts/project-querries'
-import { updatePresenter } from '../server/avatar/update-presenter'
+import { updatePresenter } from '../../server/avatar/update-presenter'
 
 export function useUpdatePresenter(id: string) {
   const queryClient = useQueryClient()

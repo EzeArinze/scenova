@@ -5,7 +5,7 @@ import { dialogButton, NameAndDescription } from './fields'
 import { Modal } from './modal'
 import { MIN_AVATAR_SIDE } from '#/features/server/avatar'
 import { checkPhoto } from '#/helpers/check-photo'
-import { useCreatePresenter } from '#/features/mutations/use-create-avatar'
+import { useCreatePresenter } from '#/features/mutations/presenter/use-create-avatar'
 import { useRouteContext } from '@tanstack/react-router'
 import { Button } from '../ui/button'
 

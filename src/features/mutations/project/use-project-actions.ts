@@ -16,7 +16,7 @@ import {
   setProjectPresenter,
   updateProjectAnalysis,
 } from '#/features/server/projects/update_project'
-import { useEdit } from '.'
+import { useEdit } from '..'
 import { useRewrite } from './use-rewrite'
 
 type Answers = {

@@ -11,7 +11,7 @@ import type {
   PromptComposerHandle,
 } from './-components/home/types-and-constants/types'
 import { toast } from '#/components/ui/toast'
-import { useCreateProject } from '#/features/mutations/use-create-project'
+import { useCreateProject } from '#/features/mutations/project/use-create-project'
 
 export const Route = createFileRoute('/_authenticated/dashboard/')({
   component: RouteComponent,

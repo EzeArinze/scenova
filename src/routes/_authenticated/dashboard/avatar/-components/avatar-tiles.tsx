@@ -2,7 +2,7 @@ import { cn } from 'cn'
 import { Pencil, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { EditAvatarDialog } from '#/components/avatars/edit-avatar-dialog'
-import { useDeletePresenter } from '#/features/mutations/use-delete-presenter'
+import { useDeletePresenter } from '#/features/mutations/presenter/use-delete-presenter'
 import type { Presenter } from '#/types/project-types'
 import { Button } from '#/components/ui/button'
 

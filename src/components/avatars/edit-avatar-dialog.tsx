@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { cn } from 'cn'
-import { useUpdatePresenter } from '#/features/mutations/use-update-presenter'
+import { useUpdatePresenter } from '#/features/mutations/presenter/use-update-presenter'
 import type { Presenter } from '#/types/project-types'
 import { dialogButton, NameAndDescription } from './fields'
 import { Modal } from './modal'
