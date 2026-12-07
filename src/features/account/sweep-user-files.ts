@@ -22,7 +22,7 @@ export async function sweepUserFiles(userId: string) {
     .where(eq(user.id, userId))
     .limit(1)
 
-  if (stillThere.id) return { status: 'user_exists' as const, removed: 0 }
+  if (stillThere) return { status: 'user_exists' as const, removed: 0 }
 
   // The trailing slash matters: "u1/" must never match "u10/".
   const prefix = `${userId}/`

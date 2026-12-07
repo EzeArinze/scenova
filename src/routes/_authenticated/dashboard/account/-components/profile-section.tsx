@@ -2,31 +2,25 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { useSession } from '#/lib/auth-client'
 import { AccountSection } from './account-section'
 import { useUpdateProfile } from '#/features/mutations/account/use-update-user'
 import { ProfileSkeleton } from '#/components/skeleton/profile-skeleton'
+import { useAuthSession } from '#/hooks/use-auth-session'
 
 const NAME_MAX = 60
 
-/** Up to two letters from the name, or the first letter of the email. */
-export function initialsFor(name: string, email: string) {
-  const words = name.trim().split(/\s+/).filter(Boolean)
-  const letters = words.length > 1 ? words[0]?.slice(0, 2) : email[0]
-
-  return letters.toUpperCase()
-}
-
 export function ProfileSection() {
-  const { data, isPending } = useSession()
+  const { user, avatarUrl, initials, isPending } = useAuthSession()
 
-  if (isPending || !data) return <ProfileSkeleton />
+  if (isPending || !user) return <ProfileSkeleton />
 
   return (
     <ProfileForm
-      key={data.user.id}
-      savedName={data.user.name}
-      email={data.user.email}
+      key={user.id}
+      savedName={user.name}
+      email={user.email}
+      avatarUrl={avatarUrl}
+      initialsFor={initials}
     />
   )
 }
@@ -34,12 +28,18 @@ export function ProfileSection() {
 function ProfileForm({
   savedName,
   email,
+  avatarUrl,
+  initialsFor,
 }: {
   savedName: string
   email: string
+  avatarUrl: string
+  initialsFor: string
 }) {
   const [name, setName] = useState(savedName)
+
   const update = useUpdateProfile()
+
   const trimmed = name.trim()
   const canSave =
     trimmed.length > 0 && trimmed !== savedName && !update.isPending
@@ -54,12 +54,20 @@ function ProfileForm({
         }}
       >
         <div className="flex items-center gap-4">
-          <span
-            aria-hidden
-            className="grid size-14 shrink-0 place-items-center rounded-full bg-muted text-lg font-medium"
-          >
-            {initialsFor(savedName, email)}
-          </span>
+          {avatarUrl ? (
+            <img
+              src={avatarUrl}
+              alt="Avatar"
+              className="grid size-14 shrink-0 place-items-center rounded-full bg-muted text-lg font-medium"
+            />
+          ) : (
+            <span
+              aria-hidden
+              className="grid size-14 shrink-0 place-items-center rounded-full bg-muted text-lg font-medium"
+            >
+              {initialsFor}
+            </span>
+          )}
           <div className="min-w-0">
             <p className="truncate font-medium">{savedName || email}</p>
             <p className="truncate text-sm text-muted-foreground">{email}</p>
