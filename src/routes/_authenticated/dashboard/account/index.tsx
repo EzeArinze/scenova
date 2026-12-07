@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ProfileSection } from './-components/profile-section'
+import { DevicesSection } from './-components/device-section'
 
 export const Route = createFileRoute('/_authenticated/dashboard/account/')({
   component: RouteComponent,
@@ -11,7 +12,8 @@ function RouteComponent() {
       <div className="flex w-full max-w-4xl flex-col gap-10 py-6">
         <h1 className="font-display text-2xl">Account</h1>
         <ProfileSection />
-        {/* Devices and Delete account arrive in the next steps. */}
+        <DevicesSection />
+        {/* Delete account arrive in the next steps. */}
       </div>
     </main>
   )
