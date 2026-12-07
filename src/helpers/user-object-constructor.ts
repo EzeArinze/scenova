@@ -1,6 +1,6 @@
-import type { User } from '#/hooks/use-auth-session'
+import type { UserAuthType } from '#/lib/auth'
 
-export function userObjectConstructor({ user }: { user: User }) {
+export function userObjectConstructor({ user }: { user: UserAuthType }) {
   return {
     user,
     email: user.email,

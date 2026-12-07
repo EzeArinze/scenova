@@ -77,3 +77,5 @@ export const auth = betterAuth({
     }),
   ],
 })
+
+export type UserAuthType = typeof auth.$Infer.Session.user

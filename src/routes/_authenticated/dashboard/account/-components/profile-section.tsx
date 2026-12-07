@@ -4,23 +4,26 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { AccountSection } from './account-section'
 import { useUpdateProfile } from '#/features/mutations/account/use-update-user'
-import { ProfileSkeleton } from '#/components/skeleton/profile-skeleton'
-import { useAuthSession } from '#/hooks/use-auth-session'
+// import { ProfileSkeleton } from '#/components/skeleton/profile-skeleton'
+import { useRouteContext } from '@tanstack/react-router'
+import { userObjectConstructor } from '#/helpers/user-object-constructor'
 
 const NAME_MAX = 60
 
 export function ProfileSection() {
-  const { user, avatarUrl, initials, isPending } = useAuthSession()
+  const { auth: user } = useRouteContext({
+    from: '/_authenticated/dashboard/account/',
+  })
 
-  if (isPending || !user) return <ProfileSkeleton />
+  const auth = userObjectConstructor({ user })
 
   return (
     <ProfileForm
-      key={user.id}
-      savedName={user.name}
-      email={user.email}
-      avatarUrl={avatarUrl}
-      initialsFor={initials}
+      key={auth.user.id}
+      savedName={auth.user.name}
+      email={auth.email}
+      avatarUrl={auth.avatarUrl}
+      initialsFor={auth.initials}
     />
   )
 }
