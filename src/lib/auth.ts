@@ -41,6 +41,7 @@ export const auth = betterAuth({
         await initializeAccountCleanUp({ userId: user.id })
       },
       afterDelete: async (user) => {
+        console.log('User deleted', user.id)
         try {
           await tasks.trigger('delete-user-files', { userId: user.id })
         } catch {}

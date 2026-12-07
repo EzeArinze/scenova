@@ -10,7 +10,7 @@ export async function assertCanDeleteAccount(userId: string) {
     .where(and(eq(project.userId, userId), eq(project.status, 'generating')))
     .limit(1)
 
-  if (rendering.title) {
+  if (rendering) {
     throw new APIError('BAD_REQUEST', {
       message: `"${rendering.title || 'Untitled ad'}" is still rendering. Wait for it to finish, then try again.`,
     })
